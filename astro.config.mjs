@@ -18,5 +18,16 @@ export default defineConfig({
     process.env.PUBLIC_SITE_URL ||
     publicEnv.PUBLIC_SITE_URL ||
     'https://jualmanekin.com',
-  vite: { plugins: [tailwindcss()] },
+  vite: {
+    plugins: [tailwindcss()],
+    server: {
+      watch: {
+        ignored: [
+          '**/src/data/homepage.json',
+          '**/src/data/homepage.json.*.tmp',
+          '**/public/uploads/homepage/**',
+        ],
+      },
+    },
+  },
 });

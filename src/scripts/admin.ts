@@ -404,7 +404,7 @@ function addImagePicker(field: HTMLElement, input: HTMLInputElement | HTMLTextAr
   const uploadLabel = create('label', 'Unggah gambar');
   const file = create('input');
   file.type = 'file';
-  file.accept = 'image/jpeg,image/png,image/webp,image/gif';
+  file.accept = 'image/jpeg,image/png,image/webp,image/avif';
   file.id = input.id + '-upload';
   uploadLabel.htmlFor = file.id;
   const preview = create('img', '', 'image-preview');
