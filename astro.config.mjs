@@ -14,6 +14,8 @@ const publicEnv = loadEnv(
 export default defineConfig({
   output: 'static',
   adapter: vercel(),
+  // All mutating CMS routes enforce proxy-aware verifySameOrigin() in src/lib/cms-auth.ts.
+  security: { checkOrigin: false },
   site:
     process.env.PUBLIC_SITE_URL ||
     publicEnv.PUBLIC_SITE_URL ||
