@@ -13,7 +13,7 @@ const publicEnv = loadEnv(
 // https://astro.build/config
 export default defineConfig({
   output: 'static',
-  adapter: vercel(),
+  adapter: vercel({ imageService: true }),
   // All mutating CMS routes enforce proxy-aware verifySameOrigin() in src/lib/cms-auth.ts.
   security: { checkOrigin: false },
   site:
