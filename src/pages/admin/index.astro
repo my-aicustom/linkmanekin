@@ -1,0 +1,88 @@
+---
+import { Image } from 'astro:assets';
+import '@fontsource/cormorant-garamond/600.css';
+import '@fontsource/plus-jakarta-sans/400.css';
+import '@fontsource/plus-jakarta-sans/600.css';
+import '../../styles/admin.css';
+import { cmsConfigurationError, getCmsUser } from '../../lib/cms-auth';
+
+export const prerender = false;
+Astro.response.headers.set('Cache-Control', 'no-store');
+const user = getCmsUser(Astro.cookies);
+const configurationError = cmsConfigurationError();
+---
+
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#f7f3eb" />
+    <title>Editor Beranda · Link Manekin</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body data-authenticated={String(Boolean(user))}>
+    <a class="skip-link" href="#admin-main">Ke konten utama</a>
+    <header class="admin-header">
+      <div class="admin-wrap admin-header-inner">
+        <a class="admin-brand" href="/">
+          <span aria-hidden="true" class="brand-monogram">LM</span>
+          <span>Link Manekin<small>Studio editorial</small></span>
+        </a>
+        <div class="admin-header-actions">
+          {user && <a href="/" target="_blank" rel="noopener">Lihat Halaman Utama ↗</a>}
+          {user && <button type="button" class="action action-outline" id="logout">Keluar</button>}
+        </div>
+      </div>
+    </header>
+    <main class="admin-wrap" id="admin-main">
+      <section class="admin-intro" aria-labelledby="admin-title">
+        <div>
+          <p class="admin-label">Pengelola konten</p>
+          <h1 id="admin-title">CMS Halaman Utama — Link Manekin</h1>
+          {user
+            ? <p class="admin-scope">Cakupan · Halaman Utama <code>/</code> saja</p>
+            : <p>Panel CMS khusus halaman utama (<code>/</code>).</p>}
+        </div>
+        {user && <button type="submit" class="action action-primary" form="editor-form" id="save" disabled>Simpan Perubahan</button>}
+      </section>
+      <p class="admin-status" id="admin-status" role="status" aria-live="polite">{user ? 'Memuat editor…' : ''}</p>
+      <p class="admin-error" id="admin-error" role="alert"></p>
+      <noscript><p>Aktifkan JavaScript untuk membuka editor beranda.</p></noscript>
+      {!user && <section id="login-panel" class="login-panel" aria-labelledby="login-title">
+        <div class="login-image">
+          <Image src="/images/photos/mannequin-muse.webp" alt="" width={760} height={950} loading="eager" decoding="async" />
+        </div>
+        <div class="login-content">
+          <h2 id="login-title">Masuk ke editor</h2>
+          {configurationError && <p class="admin-error" role="alert">{configurationError}</p>}
+          <form id="login-form">
+            <label for="admin-username">Nama pengguna</label>
+            <input id="admin-username" name="username" autocomplete="username" required />
+            <label for="admin-password">Kata sandi</label>
+            <input id="admin-password" name="password" type="password" autocomplete="current-password" required />
+            <button type="submit" class="action action-primary" disabled={Boolean(configurationError)}>Masuk</button>
+          </form>
+        </div>
+      </section>}
+      {user && <section id="editor-panel" class="editor-layout" aria-label="Penyunting beranda">
+        <nav id="editor-sections" class="editor-sections" aria-label="Bagian beranda"></nav>
+        <div class="editor-main">
+          <form id="editor-form"></form>
+        </div>
+      </section>}
+    </main>
+    <dialog id="admin-dialog" class="admin-dialog" aria-labelledby="dialog-title">
+      <h2 id="dialog-title">Reset beranda?</h2>
+      <p>Seluruh perubahan pada beranda akan dikembalikan ke konten bawaan.</p>
+      <form method="dialog" class="editor-actions">
+        <button value="cancel" class="action action-outline">Batal</button>
+        <button value="confirm" class="action action-danger">Reset beranda</button>
+      </form>
+    </dialog>
+    <script>
+      import '../../scripts/admin';
+    </script>
+  </body>
+</html>

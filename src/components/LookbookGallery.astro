@@ -1,90 +1,56 @@
 ---
+import { DEFAULT_HOMEPAGE_CONFIG, type HomepageConfig } from '../lib/homepage-defaults';
+import { hasImageAsset } from '../lib/images';
 import SiteImage from './SiteImage.astro';
-const lookbookItems = [
-  {
-    image: '/images/lookbook/urban-techwear-mannequin-display.png',
-    title: 'Urban Techwear & Streetwear Display',
-    concept: 'DISTRO & ACTIVEWEAR',
-    description: 'Pose modern dan finishing matte noir untuk mempertegas siluet jacket, hoodie, dan tactical cargo.',
-  },
-  {
-    image: '/images/lookbook/modern-boutique-mannequin-display-4.png',
-    title: 'Modern Boutique Minimalist',
-    concept: 'CLEAN RETAIL FLOW',
-    description: 'Form headless dengan pencahayaan warm spot yang membiarkan busana tetap menjadi fokus utama visual customer.',
-  },
-  {
-    image: '/images/lookbook/modern-boutique-mannequin-display-3.png',
-    title: 'Boutique Tailoring & Dress Display',
-    concept: 'TAILORING & DRESS',
-    description: 'Proporsi tubuh yang proporsional untuk kebaya, dress semi-formal, dan setelan blazer tanpa kerutan bahan.',
-  },
-  {
-    image: '/images/lookbook/streetwear-mannequin-modern-boutique.png',
-    title: 'Streetwear Stance & Menswear',
-    concept: 'MENSWEAR & DENIM',
-    description: 'Postur pria yang kokoh dan dinamis untuk layered styling, kemeja flannel, denim, dan outerwear.',
-  },
-  {
-    image: '/images/lookbook/mannequin-showroom-lookbook-collage.png',
-    title: 'Complete Showroom & Store Display',
-    concept: 'MULTI-ANGLE SHOWCASE',
-    description: 'Kombinasi harmonis antara manekin pose utama, gawangan industrial pipa hitam, dan hanger kayu solid.',
-  },
-  {
-    image: '/images/lookbook/premium-mannequin-showroom-moodboard.png',
-    title: 'Luxury Retail Moodboard',
-    concept: 'WARM LUXURY ATELIER',
-    description: 'Eksplorasi material linen, brass accents, dan pencahayaan studio untuk butik desainer dan bridal boutique.',
-  },
-  {
-    image: '/images/lookbook/modern-mannequin-retail-moodboard.png',
-    title: 'Retail Fixtures Pairing',
-    concept: 'FIXTURES & DISPLAY SYSTEM',
-    description: 'Penyelarasan antara hanger kayu natural, gawangan knock-down, dan manekin dalam satu ekosistem toko.',
-  },
-  {
-    image: '/images/lookbook/mannequin-lookbook-warm-retail-collage.png',
-    title: 'Warm Atelier & Dressmaker Forms',
-    concept: 'COUTURE & FITTING',
-    description: 'Dressmaker form berbalut linen dengan base kayu dan tripod stand untuk studio jahit dan galeri gaun.',
-  },
-];
+
+interface Props {
+  content?: HomepageConfig['lookbook'];
+}
+
+const { content = DEFAULT_HOMEPAGE_CONFIG.lookbook } = Astro.props;
+
 ---
 
 <section class="section-shell lookbook-gallery-section" id="lookbook-gallery" aria-labelledby="lookbook-gallery-title">
   <div class="section-heading">
     <div>
-      <p class="eyebrow">RETAIL LOOKBOOK & INSPIRASI DISPLAY</p>
+      <p class="eyebrow">{content.eyebrow}</p>
       <h2 id="lookbook-gallery-title">
-        Visual merchandising
+        {content.titleLine1}
         <br />
-        <em>di ruang nyata.</em>
+        <em>{content.titleEmphasis}</em>
       </h2>
     </div>
     <div class="lookbook-header-actions">
-      <p class="section-desc">
-        8 referensi penataan display butik, distro, dan atelier. Lihat bagaimana bentuk, pencahayaan, dan material gawangan bekerja menyatu mengangkat nilai busana Anda.
-      </p>
-      <a class="inline-link" href="/perlengkapan-display-toko-baju/">
-        Lihat paket perlengkapan toko ↗
-      </a>
+      <p class="section-desc">{content.description}</p>
+      <a class="inline-link" href={content.ctaLinkHref}>{content.ctaLinkLabel}</a>
     </div>
   </div>
 
   <div class="lookbook-masonry-grid">
-    {lookbookItems.map((item, index) => (
-      <article class={`lookbook-card ${index < 4 ? 'portrait' : 'landscape'}`}>
+    {content.items.map((item, index) => (
+      <article class:list={['lookbook-card', item.orientation]}>
         <div class="lookbook-card-media">
-          <SiteImage
-            src={item.image}
-            alt={`${item.title} — ${item.description}`}
-            width={index < 4 ? 1000 : 1536}
-            height={index < 4 ? 1250 : 1024}
-            sizes="(max-width: 768px) calc(100vw - 32px), 50vw"
-            loading="lazy"
-            decoding="async"
-          />
+          {hasImageAsset(item.image) ? (
+            <SiteImage
+              src={item.image}
+              alt={`${item.title} — ${item.description}`}
+              width={item.orientation === 'portrait' ? 1000 : 1536}
+              height={item.orientation === 'portrait' ? 1250 : 1024}
+              sizes="(max-width: 768px) calc(100vw - 32px), 50vw"
+              loading="lazy"
+              decoding="async"
+            />
+          ) : (
+            <img
+              src={item.image}
+              alt={`${item.title} — ${item.description}`}
+              width={item.orientation === 'portrait' ? 1000 : 1536}
+              height={item.orientation === 'portrait' ? 1250 : 1024}
+              loading="lazy"
+              decoding="async"
+            />
+          )}
           <span class="lookbook-card-badge">{item.concept}</span>
         </div>
         <div class="lookbook-card-content">
@@ -100,17 +66,17 @@ const lookbookItems = [
 
   <div class="lookbook-cta-banner">
     <div class="lookbook-cta-text">
-      <span class="eyebrow" style="color: #d8b87d;">KONSULTASI DISPLAY TOKO</span>
-      <h3>Punya konsep toko atau foto ruangan?</h3>
-      <p>Kirimkan ukuran ruang dan konsep visual toko Anda via WhatsApp. Studio kami bantu seleksi manekin dan gawangan yang proporsional.</p>
+      <span class="eyebrow" style="color: #d8b87d;">{content.banner.eyebrow}</span>
+      <h3>{content.banner.title}</h3>
+      <p>{content.banner.description}</p>
     </div>
     <a
       class="button button-light"
-      href="https://wa.me/6281389896052?text=Halo%20Link%20Manekin%2C%20saya%20tertarik%20dengan%20referensi%20lookbook%20display%20toko%20dan%20ingin%20konsultasi%20penataan."
+      href={content.banner.buttonHref}
       target="_blank"
       rel="noopener noreferrer"
     >
-      Konsultasi via WhatsApp ↗
+      {content.banner.buttonLabel}
     </a>
   </div>
 </section>

@@ -1,73 +1,60 @@
 ---
 import Arrow from './Arrow.astro';
+import { DEFAULT_HOMEPAGE_CONFIG, type HomepageConfig } from '../lib/homepage-defaults';
+import { hasImageAsset } from '../lib/images';
+import SiteImage from './SiteImage.astro';
+
+interface Props {
+  content?: HomepageConfig['hero'];
+}
+
+const { content = DEFAULT_HOMEPAGE_CONFIG.hero } = Astro.props;
+
+// The default product stage features CS-01 (/images/photos/mannequin-muse.webp)
+// and CS-02 (/images/photos/mannequin-essential.webp).
 ---
 
 <section class="campaign-hero section-shell" aria-labelledby="hero-title">
   <div class="campaign-hero-heading">
     <div>
-      <p class="eyebrow">LINK MANEKIN / PRODUCT COLLECTION</p>
+      <p class="eyebrow">{content.eyebrow}</p>
       <h1 id="hero-title">
-        Manekin untuk
-        <em>menjual koleksi.</em>
+        {content.titleLine1}
+        <em>{content.titleEmphasis}</em>
       </h1>
     </div>
 
     <div class="campaign-hero-intro">
-      <p>
-        Pilih manekin berdasarkan kategori busana, proporsi, pose, material,
-        dan finishing. Fokus kami: produk yang benar-benar bekerja di lantai retail.
-      </p>
+      <p>{content.intro}</p>
       <div class="campaign-hero-actions">
-        <a href="/katalog/" class="button button-dark">
-          Lihat katalog manekin <Arrow diagonal />
+        <a href={content.primaryCta.href} class="button button-dark">
+          {content.primaryCta.label} <Arrow diagonal />
         </a>
-        <a href="/kontak/" class="inline-link">Minta rekomendasi ↗</a>
+        <a href={content.secondaryCta.href} class="inline-link">{content.secondaryCta.label}</a>
       </div>
     </div>
   </div>
 
   <div class="campaign-hero-media campaign-product-stage" aria-label="Pilihan manekin Link Manekin">
-    <a class="campaign-product-card" href="/manekin-wanita/">
-      <div class="campaign-product-visual">
-        <img
-          src="/images/photos/mannequin-muse.webp"
-          width="760"
-          height="950"
-          alt="CS-01 The Muse, manekin wanita untuk butik dan retail"
-          fetchpriority="high"
-          decoding="async"
-        />
-      </div>
-      <div class="campaign-product-meta">
-        <span class="eyebrow">CS-01 / WOMEN'S RETAIL</span>
-        <strong>The Muse</strong>
-        <span>Warm Sand · Fiberglass Reinforced</span>
-      </div>
-    </a>
-
-    <a class="campaign-product-card" href="/manekin-pria/">
-      <div class="campaign-product-visual">
-        <img
-          src="/images/photos/mannequin-essential.webp"
-          width="760"
-          height="950"
-          alt="CS-02 The Essential, manekin pria untuk menswear dan distro"
-          fetchpriority="high"
-          decoding="async"
-        />
-      </div>
-      <div class="campaign-product-meta">
-        <span class="eyebrow">CS-02 / MEN'S RETAIL</span>
-        <strong>The Essential</strong>
-        <span>Matte Noir · Polyethylene</span>
-      </div>
-    </a>
+    {content.featuredCards.map((card) => (
+      <a class="campaign-product-card" href={card.href}>
+        <div class="campaign-product-visual">
+          {hasImageAsset(card.image) ? (
+            <SiteImage src={card.image} width={760} height={950} alt={card.imageAlt} fetchpriority="high" decoding="async" />
+          ) : (
+            <img src={card.image} width="760" height="950" alt={card.imageAlt} fetchpriority="high" decoding="async" />
+          )}
+        </div>
+        <div class="campaign-product-meta">
+          <span class="eyebrow">{card.eyebrow}</span>
+          <strong>{card.title}</strong>
+          <span>{card.meta}</span>
+        </div>
+      </a>
+    ))}
   </div>
 
   <div class="campaign-product-footer" aria-label="Kategori utama">
-    <span>MANEKIN WANITA</span>
-    <span>MANEKIN PRIA</span>
-    <span>SPORTS MANNEQUIN</span>
-    <span>DRESSMAKER</span>
+    {content.footerTags.map((tag) => <span>{tag}</span>)}
   </div>
 </section>

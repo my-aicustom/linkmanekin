@@ -1,6 +1,6 @@
 # Link Manekin Indonesia
 
-Editorial B2B mannequin showroom built with **Astro 5 + Tailwind CSS 4**. The site is fully prerendered, uses local fonts, provides an accessible measurement drawer, category filters, multi-item WhatsApp quotation flow, commercial landing pages, editorial guides, and structured search metadata without a client UI framework runtime.
+Editorial B2B mannequin showroom built with **Astro 5 + Tailwind CSS 4**. The homepage, its dedicated admin and CMS endpoints render on demand. Catalog, product landing pages, lookbook, articles, contact, error page and sitemap remain prerendered.
 
 ## Run
 
@@ -13,13 +13,19 @@ npm run build
 npm run preview
 ```
 
-Node.js 22.12+ is required. `dist/` contains the static website. Deploy at the root of a domain; root-relative links require a host rewrite if deploying beneath a subpath.
+Node.js 22.12+ is required. Deploy the project at the root of a Vercel domain using the Astro adapter output in `.vercel/output/`. It includes static assets and the homepage and CMS functions.
 
 ## Configure
 
 Copy `.env.example` to `.env` and set `PUBLIC_WHATSAPP_NUMBER` to a verified sales number in international digits, without `+` or spaces. Set `PUBLIC_SITE_URL` to the final canonical origin before building. The repository default is `https://jualmanekin.com`.
 
 Catalog reference data lives in `src/data/products.ts`. Dimensions, material, finishing, and imagery are reference data and must be confirmed against the actual product before commercial use. The site intentionally avoids invented pricing, stock, testimonials, ratings, delivery promises, or technical claims.
+
+## Homepage editor
+
+Open `/admin/` to edit the homepage. In local development the fallback login is `admin` / `manekin-admin-dev`. Local edits write `src/data/homepage.json` and uploads land under `public/uploads/homepage/`.
+
+On Vercel, set `CMS_ADMIN_PASSWORD` and `CMS_SESSION_SECRET`, plus `CMS_GITHUB_TOKEN` and `CMS_GITHUB_REPO` for persistent storage. Set `CMS_GITHUB_BRANCH` to a writable branch and use a fine-grained token with access to that repository's Contents. A dedicated content branch can avoid deployments triggered by editorial commits. The content cache refreshes within 30 seconds on other warm instances.
 
 ## Search architecture
 

@@ -1,19 +1,26 @@
 ---
 import { products, categories } from '../data/products';
 import Arrow from './Arrow.astro';
+import { DEFAULT_HOMEPAGE_CONFIG, type HomepageConfig } from '../lib/homepage-defaults';
 
 interface Props {
   limit?: number;
   category?: string;
   ids?: string[];
   heading?: boolean;
+  cmsContent?: HomepageConfig['catalog'];
 }
 
-const { limit, category, ids, heading = true } = Astro.props;
-const selection = products
+const { limit, category, ids, heading = true, cmsContent } = Astro.props;
+const copy = cmsContent ?? DEFAULT_HOMEPAGE_CONFIG.catalog;
+const featuredIds = cmsContent?.featuredProductIds;
+const showToolbar = cmsContent?.showToolbar ?? (!category && !ids);
+const filteredProducts = products
   .filter((product) => !category || product.category === category)
-  .filter((product) => !ids || ids.includes(product.id))
-  .slice(0, limit);
+  .filter((product) => !ids || ids.includes(product.id));
+const selection = (featuredIds
+  ? featuredIds.flatMap((id) => filteredProducts.filter((product) => product.id === id))
+  : filteredProducts).slice(0, limit);
 
 const visibleCategories = categories.filter(
   (label) =>
@@ -26,20 +33,20 @@ const visibleCategories = categories.filter(
   {heading && (
     <div class="section-heading">
       <div>
-        <p class="eyebrow">03 / SELECTED FORMS</p>
+        <p class="eyebrow">{copy.eyebrow}</p>
         <h2>
-          Pilih dengan data.
+          {copy.titleLine1}
           <br />
-          <em>Bukan tebakan.</em>
+          <em>{copy.titleEmphasis}</em>
         </h2>
       </div>
-      <a class="inline-link" href="/katalog/">
-        Lihat seluruh koleksi <Arrow diagonal />
+      <a class="inline-link" href={copy.ctaHref}>
+        {copy.ctaLabel} <Arrow diagonal />
       </a>
     </div>
   )}
 
-  {!category && !ids && (
+  {showToolbar && (
     <div class="catalog-toolbar">
       <div class="filter-list" role="group" aria-label="Filter kategori">
         {visibleCategories.map((label) => (
@@ -111,8 +118,5 @@ const visibleCategories = categories.filter(
       </article>
     ))}
   </div>
-  <p class="catalog-note">
-    Visual merupakan studi bentuk. Dimensi referensi; konfirmasi ukuran dan
-    ketersediaan dengan studio saat pemesanan.
-  </p>
+  <p class="catalog-note">{copy.note}</p>
 </section>

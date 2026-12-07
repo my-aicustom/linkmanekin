@@ -1,6 +1,13 @@
 ---
 import Arrow from './Arrow.astro';
-const { full = false } = Astro.props;
+import { DEFAULT_HOMEPAGE_CONFIG, type HomepageConfig } from '../lib/homepage-defaults';
+
+interface Props {
+  full?: boolean;
+  content?: HomepageConfig['finishing'];
+}
+
+const { full = false, content = DEFAULT_HOMEPAGE_CONFIG.finishing } = Astro.props;
 ---
 
 <section class="finishing-section" id="finishes">
@@ -8,40 +15,28 @@ const { full = false } = Astro.props;
     <div class="finish-sphere sphere-noir" aria-hidden="true"></div>
     <div class="finish-sphere sphere-sand" aria-hidden="true"></div>
     <div class="finish-sphere sphere-white" aria-hidden="true"></div>
-    <span class="art-annotation">SURFACE STUDIES / 01—03</span>
+    <span class="art-annotation">{content.annotation}</span>
   </div>
   <div class="finishing-copy">
-    <p class="eyebrow">04 / MATERIAL & FINISH</p>
+    <p class="eyebrow">{content.eyebrow}</p>
     <h2>
-      Satu bentuk.
+      {content.titleLine1}
       <br />
-      <em>Banyak karakter.</em>
+      <em>{content.titleEmphasis}</em>
     </h2>
-    <p>
-      Finishing bukan kosmetik terakhir. Permukaan, base, dan detail menentukan
-      bagaimana bentuk berinteraksi dengan cahaya, busana, dan ruang.
-    </p>
+    <p>{content.description}</p>
     <div class="finish-swatches">
-      <span>
-        <i class="swatch noir"></i>Matte Noir
-      </span>
-      <span>
-        <i class="swatch white"></i>Gloss White
-      </span>
-      <span>
-        <i class="swatch linen"></i>Raw Linen
-      </span>
-      <span>
-        <i class="swatch gold"></i>Brushed Gold
-      </span>
+      {content.swatches.map((swatch) => (
+        <span><i class:list={['swatch', swatch.tone]}></i>{swatch.label}</span>
+      ))}
     </div>
     {full ? (
       <button class="button button-light" data-quote-open>
         Diskusikan finishing <Arrow diagonal />
       </button>
     ) : (
-      <a class="button button-light" href="/kustom-finishing/">
-        Eksplorasi finishing <Arrow diagonal />
+      <a class="button button-light" href={content.ctaHref}>
+        {content.ctaLabel} <Arrow diagonal />
       </a>
     )}
   </div>

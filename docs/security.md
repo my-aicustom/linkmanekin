@@ -1,9 +1,9 @@
-# Static deployment security
+# Homepage CMS security
 
-This project is deliberately pinned to Astro 5.18.2 to meet the supplied version mandate. npm reports the Astro package under a critical advisory; a full upstream fix requires a newer major. This is a remaining build-tool dependency warning, not a claim of zero dependency vulnerabilities.
+The Vercel adapter runs the homepage and its CMS endpoints on demand. Catalog, product landing pages, lookbook, articles, contact, error page and sitemap are built as static assets.
 
-The critical advisory concerns processing untrusted AVIF through Sharp: https://github.com/advisories/GHSA-26w7-cxv4-gfx2 . Sharp is overridden to a patched 0.35.4+ and the Astro image service is disabled with the noop service. All artwork is local SVG, and the production output contains only static files. esbuild is also overridden to 0.28.1+ to address its Windows development-server advisory.
+CMS writes require an authenticated, signed session and a matching request origin. Login attempts are limited per IP within each running instance. The session cookie is HTTP-only, SameSite Lax, and Secure over HTTPS. Production requires separate `CMS_ADMIN_PASSWORD` and `CMS_SESSION_SECRET` values. Use a repository-scoped GitHub token with Contents read/write for the configured content branch.
 
-The site has no server islands, hydrated framework islands, image optimization endpoint, authentication, database or remote user content in Astro templates. Quote inputs are read in the browser, rendered using textContent, and URL-encoded. Product identifiers and quantities are validated before message creation. No message is sent automatically.
+Uploads are capped at 2 MiB and checked by image signature. The CMS media endpoint serves them as JPEG, PNG, WebP or AVIF with `nosniff`. User-supplied images are loaded as browser images. Astro optimizes the known, bundled artwork.
 
-Deploy only `dist/` on a static host. Development and preview bind to localhost. Reassess the remaining Astro advisories before introducing SSR, uploads, arbitrary template attributes, or dynamic server routes. An Astro major upgrade is outside the explicit version requirement.
+Astro 5.18.2 and the compatible Vercel adapter 9.x remain pinned. The dependency audit reports upstream advisories including the [Astro image optimizer](https://github.com/advisories/GHSA-26w7-cxv4-gfx2) and [Vercel adapter path override](https://github.com/advisories/GHSA-mr6q-rp88-fx84). Sharp is overridden to 0.35.4 or later. Authorization is checked in each protected endpoint and on the admin page. A platform policy that restricts paths needs to account for the adapter advisory.

@@ -1,44 +1,48 @@
 ---
-const instagram = 'https://www.instagram.com/linkmanekin/';
-const tiktok = 'https://www.tiktok.com/@linkmanekinindonesia';
+import { DEFAULT_HOMEPAGE_CONFIG, type HomepageConfig } from '../lib/homepage-defaults';
+
+interface Props {
+  content?: HomepageConfig['social'];
+}
+
+const { content = DEFAULT_HOMEPAGE_CONFIG.social } = Astro.props;
+const { instagram, tiktok } = content;
+
 ---
 
-<section class="social-showcase section-shell" aria-labelledby="social-showcase-title" data-social-showcase>
+<section class="social-showcase section-shell" aria-labelledby="social-showcase-title" data-social-showcase data-tiktok-frame-title={`TikTok ${tiktok.handle}`}>
   <div class="social-showcase-heading">
     <div>
-      <p class="eyebrow">FROM THE SOCIAL STUDIO</p>
+      <p class="eyebrow">{content.eyebrow}</p>
       <h2 id="social-showcase-title">
-        Bentuk yang hidup
+        {content.titleLine1}
         <br />
-        <em>di luar katalog.</em>
+        <em>{content.titleEmphasis}</em>
       </h2>
     </div>
-    <p>
-      Lihat update terbaru, detail produk, dan video display langsung dari kanal
-      resmi Link Manekin.
-    </p>
+    <p>{content.description}</p>
   </div>
 
   <div class="social-showcase-grid">
     <article class="social-embed-card instagram-card">
       <div class="social-card-top">
         <div>
-          <span class="eyebrow">INSTAGRAM</span>
-          <h3>@linkmanekin</h3>
+          <span class="eyebrow">{instagram.label}</span>
+          <h3>{instagram.handle}</h3>
         </div>
-        <a href={instagram} target="_blank" rel="noopener noreferrer">Buka Instagram ↗</a>
+        <a href={instagram.url} target="_blank" rel="noopener noreferrer">{instagram.linkLabel}</a>
       </div>
       <div class="social-embed-frame instagram-embed-frame">
         <iframe
-          title="Instagram Link Manekin"
+          title={`Instagram ${instagram.handle}`}
           data-social-iframe
-          data-src="https://www.instagram.com/linkmanekin/embed/"
+          data-src={instagram.embedUrl}
           loading="lazy"
           referrerpolicy="strict-origin-when-cross-origin"
           allow="encrypted-media"
         ></iframe>
         <noscript>
-          <a href={instagram} target="_blank" rel="noopener noreferrer">Lihat Instagram @linkmanekin</a>
+          <a href={instagram.url} target="_blank" rel="noopener noreferrer">Lihat Instagram {instagram.handle}</a>
         </noscript>
       </div>
     </article>
@@ -46,22 +50,22 @@ const tiktok = 'https://www.tiktok.com/@linkmanekinindonesia';
     <article class="social-embed-card tiktok-card">
       <div class="social-card-top">
         <div>
-          <span class="eyebrow">TIKTOK</span>
-          <h3>@linkmanekinindonesia</h3>
+          <span class="eyebrow">{tiktok.label}</span>
+          <h3>{tiktok.handle}</h3>
         </div>
-        <a href={tiktok} target="_blank" rel="noopener noreferrer">Buka TikTok ↗</a>
+        <a href={tiktok.url} target="_blank" rel="noopener noreferrer">{tiktok.linkLabel}</a>
       </div>
       <div class="social-embed-frame tiktok-embed-frame">
         <blockquote
           class="tiktok-embed"
-          cite={tiktok}
-          data-unique-id="linkmanekinindonesia"
+          cite={tiktok.url}
+          data-unique-id={tiktok.uniqueId}
           data-embed-type="creator"
           style="max-width: 100%; min-width: 288px;"
         >
           <section>
-            <a target="_blank" rel="noopener noreferrer" href={tiktok}>
-              @linkmanekinindonesia
+            <a target="_blank" rel="noopener noreferrer" href={tiktok.url}>
+              {tiktok.handle}
             </a>
           </section>
         </blockquote>
@@ -76,7 +80,7 @@ const tiktok = 'https://www.tiktok.com/@linkmanekinindonesia';
     // TikTok creates its iframe asynchronously without an accessible title.
     const labelTikTokFrames = () => {
       root.querySelectorAll<HTMLIFrameElement>('.tiktok-embed-frame iframe').forEach((frame) => {
-        frame.title = 'TikTok Link Manekin Indonesia';
+        frame.title = root.dataset.tiktokFrameTitle || 'TikTok';
         frame.loading = 'lazy';
       });
     };
@@ -87,7 +91,8 @@ const tiktok = 'https://www.tiktok.com/@linkmanekinindonesia';
 
     const activate = () => {
       root.querySelectorAll<HTMLIFrameElement>('[data-social-iframe]').forEach((frame) => {
-        if (!frame.src || frame.src === 'about:blank') frame.src = frame.dataset.src || '';
+        const src = frame.dataset.src;
+        if (src && !frame.hasAttribute('src')) frame.src = src;
       });
 
       if (!document.querySelector('script[data-linkmanekin-tiktok]')) {

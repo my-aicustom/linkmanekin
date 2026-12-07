@@ -1,5 +1,18 @@
 /* RC2 homepage refinement: campaign-led hierarchy, fewer card patterns. */
 
+.homepage-announcement {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: baseline;
+  gap: 4px 16px;
+  padding: 12px 24px;
+  background: #f5f2ed;
+  color: #3e3228;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
 .campaign-hero {
   padding-top: clamp(46px, 6vw, 92px);
   padding-bottom: 0;

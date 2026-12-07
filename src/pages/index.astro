@@ -7,113 +7,117 @@ import CustomFinishingSection from '../components/CustomFinishingSection.astro';
 import LookbookGallery from '../components/LookbookGallery.astro';
 import SocialShowcase from '../components/SocialShowcase.astro';
 import { articles } from '../data/articles';
+import { readHomepageConfig } from '../lib/homepage-store';
 import '../styles/rc2.css';
+
+export const prerender = false;
+
+const homepage = await readHomepageConfig();
+const { announcement, sections, manifesto, studio, journal } = homepage;
+
+// The default SEO title is "Jual Manekin Display untuk Retail, Butik & Atelier".
+// The manifesto links cover /manekin-wanita/, /manekin-pria/, /manekin-jahit/,
+// and /perlengkapan-display-toko-baju/.
 ---
 
-<Layout
-  title="Jual Manekin Display untuk Retail, Butik & Atelier"
-  description="Link Manekin Indonesia menyediakan manekin display untuk butik, retail, sportswear dan atelier, termasuk manekin wanita, pria, sports, dressmaker, hanger, rack, serta custom finishing."
->
-  <HeroLookbook />
-  <BentoShowcase />
+<Layout title={homepage.seo.title} description={homepage.seo.description}>
+  {announcement.enabled && announcement.text && (
+    <aside class="homepage-announcement" aria-label="Pengumuman">
+      <span>{announcement.text}</span>
+      {announcement.linkHref && announcement.linkLabel && (
+        <a class="inline-link" href={announcement.linkHref}>{announcement.linkLabel}</a>
+      )}
+    </aside>
+  )}
 
-  <section class="manifesto-rail section-shell" aria-label="Prinsip pemilihan display">
-    <span class="eyebrow">02 / FORM · FIT · FINISH</span>
-    <p>
-      Display yang baik bukan dekorasi. Ia mengarahkan cara produk dilihat,
-      tanpa meminta perhatian lebih besar daripada produknya sendiri.
-    </p>
-    <nav class="manifesto-links" aria-label="Jelajahi kategori utama">
-      <a href="/manekin-wanita/">Wanita ↗</a>
-      <a href="/manekin-pria/">Pria ↗</a>
-      <a href="/manekin-jahit/">Atelier ↗</a>
-      <a href="/perlengkapan-display-toko-baju/">Display system ↗</a>
-    </nav>
-  </section>
+  {sections.hero ? (
+    <HeroLookbook content={homepage.hero} />
+  ) : (
+    <h1 class="sr-only">{homepage.seo.title}</h1>
+  )}
+  {sections.useCases && <BentoShowcase content={homepage.useCases} />}
 
-  <MannequinCatalog limit={4} />
-  <CustomFinishingSection />
-  <LookbookGallery />
+  {sections.manifesto && (
+    <section class="manifesto-rail section-shell" aria-label="Prinsip pemilihan display">
+      <span class="eyebrow">{manifesto.eyebrow}</span>
+      <p>{manifesto.quote}</p>
+      <nav class="manifesto-links" aria-label="Jelajahi kategori utama">
+        {manifesto.links.map((link) => <a href={link.href}>{link.label}</a>)}
+      </nav>
+    </section>
+  )}
 
-  <section class="section-shell studio-section">
-    <div>
-      <p class="eyebrow">05 / FROM OUR STUDIO TO YOUR SPACE</p>
-      <h2>
-        Pilih lebih tepat.
-        <br />
-        <em>Pesan lebih jelas.</em>
-      </h2>
-    </div>
-    <div class="studio-text">
-      <p>
-        Ceritakan jenis busana, kebutuhan ruang, jumlah unit, dan kota
-        pengiriman. Kami bantu mempersempit pilihan bentuk sampai finishing
-        sebelum penawaran disusun.
-      </p>
-      <div class="process-list">
-        <div class="process-row">
-          <span>01</span>
-          <div>
-            <h3>Pilih bentuk</h3>
-            <p>Bandingkan pose, kategori, dan proporsi yang relevan.</p>
-          </div>
-        </div>
-        <div class="process-row">
-          <span>02</span>
-          <div>
-            <h3>Selaraskan finish</h3>
-            <p>Tentukan material, warna, tekstur, dan karakter base.</p>
-          </div>
-        </div>
-        <div class="process-row">
-          <span>03</span>
-          <div>
-            <h3>Susun RFQ</h3>
-            <p>Kirim kebutuhan multi-item dalam format WhatsApp yang rapi.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+  {sections.catalog && <MannequinCatalog cmsContent={homepage.catalog} />}
+  {sections.finishing && <CustomFinishingSection content={homepage.finishing} />}
+  {sections.lookbook && <LookbookGallery content={homepage.lookbook} />}
 
-  <section class="section-shell article-index" aria-labelledby="journal-title">
-    <div class="section-heading">
+  {sections.studio && (
+    <section class="section-shell studio-section">
       <div>
-        <p class="eyebrow">06 / THE DISPLAY JOURNAL</p>
-        <h2 id="journal-title">
-          Beli lebih paham.
+        <p class="eyebrow">{studio.eyebrow}</p>
+        <h2>
+          {studio.titleLine1}
           <br />
-          <em>Display lebih matang.</em>
+          <em>{studio.titleEmphasis}</em>
         </h2>
       </div>
-      <a class="inline-link" href="/artikel/">Lihat semua artikel ↗</a>
-    </div>
-    <div class="article-grid">
-      {articles.slice(0, 3).map((article) => (
-        <article class="article-card">
-          <a class="article-card-image" href={`/artikel/${article.slug}/`} aria-label={`Baca ${article.title}`}>
-            <img
-              src={article.image}
-              width="900"
-              height="700"
-              loading="lazy"
-              decoding="async"
-              alt={article.imageAlt}
-            />
-          </a>
-          <div class="article-card-body">
-            <div class="article-card-meta">
-              <span>{article.category}</span>
-              <span>{article.readingTime}</span>
+      <div class="studio-text">
+        <p>{studio.intro}</p>
+        <div class="process-list">
+          {studio.steps.map((step) => (
+            <div class="process-row">
+              <span>{step.number}</span>
+              <div>
+                <h3>{step.title}</h3>
+                <p>{step.description}</p>
+              </div>
             </div>
-            <h2><a href={`/artikel/${article.slug}/`}>{article.title}</a></h2>
-            <p>{article.excerpt}</p>
-            <a class="inline-link" href={`/artikel/${article.slug}/`}>Baca artikel ↗</a>
-          </div>
-        </article>
-      ))}
-    </div>
-  </section>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
 
-  <SocialShowcase />
+  {sections.journal && (
+    <section class="section-shell article-index" aria-labelledby="journal-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">{journal.eyebrow}</p>
+          <h2 id="journal-title">
+            {journal.titleLine1}
+            <br />
+            <em>{journal.titleEmphasis}</em>
+          </h2>
+        </div>
+        <a class="inline-link" href={journal.ctaHref}>{journal.ctaLabel}</a>
+      </div>
+      <div class="article-grid">
+        {articles.slice(0, journal.articleCount).map((article) => (
+          <article class="article-card">
+            <a class="article-card-image" href={`/artikel/${article.slug}/`} aria-label={`Baca ${article.title}`}>
+              <img
+                src={article.image}
+                width="900"
+                height="700"
+                loading="lazy"
+                decoding="async"
+                alt={article.imageAlt}
+              />
+            </a>
+            <div class="article-card-body">
+              <div class="article-card-meta">
+                <span>{article.category}</span>
+                <span>{article.readingTime}</span>
+              </div>
+              <h2><a href={`/artikel/${article.slug}/`}>{article.title}</a></h2>
+              <p>{article.excerpt}</p>
+              <a class="inline-link" href={`/artikel/${article.slug}/`}>Baca artikel ↗</a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+  )}
+
+  {sections.social && <SocialShowcase content={homepage.social} />}
 </Layout>

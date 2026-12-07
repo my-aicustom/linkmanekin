@@ -1,84 +1,69 @@
 ---
 import Arrow from './Arrow.astro';
+import { DEFAULT_HOMEPAGE_CONFIG, type HomepageConfig } from '../lib/homepage-defaults';
+import { hasImageAsset } from '../lib/images';
+import SiteImage from './SiteImage.astro';
+
+interface Props {
+  content?: HomepageConfig['useCases'];
+}
+
+const { content = DEFAULT_HOMEPAGE_CONFIG.useCases } = Astro.props;
+
+// The default stories use /images/photos/mannequin-sprinter.webp and
+// /images/photos/mannequin-muse.webp as the category lead images.
+const { leadStory, pairStories } = content;
 ---
 
 <section id="lookbook" class="section-shell collection-section collection-editorial" aria-labelledby="collection-title">
   <div class="collection-editorial-heading">
-    <p class="eyebrow">01 / SHOP BY USE CASE</p>
+    <p class="eyebrow">{content.eyebrow}</p>
     <h2 id="collection-title">
-      Produk yang berbeda.
-      <em>Fungsi yang jelas.</em>
+      {content.titleLine1}
+      <em>{content.titleEmphasis}</em>
     </h2>
-    <p>
-      Bukan moodboard generik. Setiap kategori di bawah langsung menunjukkan
-      tipe manekin yang bisa dipilih untuk kebutuhan retail Anda.
-    </p>
+    <p>{content.description}</p>
   </div>
 
   <div class="collection-ledger">
-    <a class="collection-story collection-story-lead" href="/sports-mannequin/">
+    <a class="collection-story collection-story-lead" href={leadStory.href}>
       <div class="collection-story-media product-led-media">
-        <img
-          src="/images/photos/mannequin-sprinter.webp"
-          width="760"
-          height="950"
-          loading="lazy"
-          decoding="async"
-          alt="SP-01 The Sprinter, manekin sports pose lari untuk activewear"
-        />
+        {hasImageAsset(leadStory.image) ? (
+          <SiteImage src={leadStory.image} width={760} height={950} alt={leadStory.imageAlt} loading="lazy" decoding="async" />
+        ) : (
+          <img src={leadStory.image} width="760" height="950" alt={leadStory.imageAlt} loading="lazy" decoding="async" />
+        )}
       </div>
       <div class="collection-story-copy">
-        <span class="collection-story-index">01</span>
-        <span class="eyebrow">SP-01 / SPORTS</span>
-        <h3>The Sprinter</h3>
-        <p>Pose lari untuk menampilkan gerak, siluet, dan potongan activewear.</p>
-        <span class="product-spec">Fiberglass Reinforced · Matte Noir</span>
-        <span class="collection-story-link">Lihat sports mannequin <Arrow diagonal /></span>
+        <span class="collection-story-index">{leadStory.index}</span>
+        <span class="eyebrow">{leadStory.eyebrow}</span>
+        <h3>{leadStory.title}</h3>
+        <p>{leadStory.description}</p>
+        <span class="product-spec">{leadStory.spec}</span>
+        <span class="collection-story-link">{leadStory.linkLabel} <Arrow diagonal /></span>
       </div>
     </a>
 
     <div class="collection-story-pair">
-      <a class="collection-story" href="/manekin-jahit/">
-        <div class="collection-story-media product-led-media">
-          <img
-            src="/images/dressmaker-couture.svg"
-            width="760"
-            height="950"
-            loading="lazy"
-            decoding="async"
-            alt="DR-01 The Atelier, dressmaker mannequin untuk draping dan fitting"
-          />
-        </div>
-        <div class="collection-story-copy">
-          <span class="collection-story-index">02</span>
-          <span class="eyebrow">DR-01 / DRESSMAKER</span>
-          <h3>The Atelier</h3>
-          <p>Torso untuk membaca jatuh kain, proporsi, draping, dan presentasi busana.</p>
-          <span class="product-spec">Pinstickable Foam · Raw Linen</span>
-          <span class="collection-story-link">Lihat manekin jahit <Arrow diagonal /></span>
-        </div>
-      </a>
-
-      <a class="collection-story" href="/manekin-wanita/">
-        <div class="collection-story-media product-led-media">
-          <img
-            src="/images/photos/mannequin-muse.webp"
-            width="760"
-            height="950"
-            loading="lazy"
-            decoding="async"
-            alt="CS-01 The Muse, manekin wanita untuk butik dan display retail"
-          />
-        </div>
-        <div class="collection-story-copy">
-          <span class="collection-story-index">03</span>
-          <span class="eyebrow">CS-01 / WOMEN'S RETAIL</span>
-          <h3>The Muse</h3>
-          <p>Postur tenang untuk butik, womenswear, layering, dan window display.</p>
-          <span class="product-spec">Fiberglass Reinforced · Warm Sand</span>
-          <span class="collection-story-link">Lihat manekin wanita <Arrow diagonal /></span>
-        </div>
-      </a>
+      {pairStories.map((story) => (
+        <a class="collection-story" href={story.href}>
+          <div class="collection-story-media product-led-media">
+            {hasImageAsset(story.image) ? (
+              <SiteImage src={story.image} width={760} height={950} alt={story.imageAlt} loading="lazy" decoding="async" />
+            ) : (
+              <img src={story.image} width="760" height="950" alt={story.imageAlt} loading="lazy" decoding="async" />
+            )}
+          </div>
+          <div class="collection-story-copy">
+            <span class="collection-story-index">{story.index}</span>
+            <span class="eyebrow">{story.eyebrow}</span>
+            <h3>{story.title}</h3>
+            <p>{story.description}</p>
+            <span class="product-spec">{story.spec}</span>
+            <span class="collection-story-link">{story.linkLabel} <Arrow diagonal /></span>
+          </div>
+        </a>
+      ))}
     </div>
   </div>
 </section>
