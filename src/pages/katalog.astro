@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import MannequinCatalog from '../components/MannequinCatalog.astro';
+import '../styles/buying-landing.css';
 ---
 
 <Layout
@@ -25,5 +26,11 @@ import MannequinCatalog from '../components/MannequinCatalog.astro';
       </button>
     </div>
   </section>
+  <nav class="section-shell buying-links" aria-label="Pilihan berdasarkan kebutuhan belanja">
+    <a href="/grosir-manekin/">Grosir Manekin</a>
+    <a href="/manekin-full-body/">Manekin Full Body</a>
+    <a href="/jual-manekin-tangerang/">Toko Manekin Tangerang</a>
+    <a href="/manekin-hijab-gamis/">Manekin Hijab dan Gamis</a>
+  </nav>
   <MannequinCatalog heading={false} />
 </Layout>

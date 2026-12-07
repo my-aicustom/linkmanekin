@@ -1,0 +1,97 @@
+---
+import Layout from '../layouts/Layout.astro';
+import MannequinCatalog from '../components/MannequinCatalog.astro';
+import SiteImage from '../components/SiteImage.astro';
+import '../styles/buying-landing.css';
+
+export const prerender = true;
+
+const breadcrumbs = [
+  { name: 'Beranda', href: '/' },
+  { name: 'Grosir Manekin', href: '/grosir-manekin/' },
+];
+const whatsapp = `https://wa.me/628567840534?text=${encodeURIComponent("Halo Link Manekin, saya ingin meminta penawaran pengadaan manekin.\nNama perusahaan:\nJenis manekin:\nJumlah unit:\nFinishing:\nKota pengiriman:")}`;
+
+const faq = [
+  {
+    question: 'Apakah bisa memesan satuan dan volume besar?',
+    answer: 'Bisa. Link Manekin melayani pemesanan satuan dan pengadaan volume besar. Untuk beberapa cabang, sertakan rincian jumlah unit per lokasi.',
+  },
+  {
+    question: 'Bagaimana cara mendapatkan penawaran grosir?',
+    answer: 'Kirim nama perusahaan, tipe manekin, jumlah unit, finishing, dan kota pengiriman lewat WhatsApp. Penawaran disusun berdasarkan spesifikasi tersebut.',
+  },
+  {
+    question: 'Apakah bisa kirim ke luar Jabodetabek?',
+    answer: 'Link Manekin melayani pengiriman ke seluruh Indonesia. Cantumkan kota tujuan agar ongkir dan estimasi waktu dapat dikonfirmasi.',
+  },
+];
+
+const faqSchema = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map(({ question, answer }) => ({
+    '@type': 'Question',
+    name: question,
+    acceptedAnswer: { '@type': 'Answer', text: answer },
+  })),
+});
+---
+
+<Layout
+  title="Grosir & Supplier Manekin Indonesia"
+  description="Supplier manekin untuk butik, brand fashion dan reseller. Pesan satuan atau volume besar, pilih finishing dan pengiriman seluruh Indonesia."
+  image="/images/lookbook/premium-mannequin-showroom-moodboard.png"
+  imageAlt="Referensi konsep showroom dengan beberapa model manekin"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="section-shell page-intro buying-intro">
+    <h1>Supplier & Grosir Manekin untuk Toko, Brand dan Reseller</h1>
+    <div class="intro-bottom">
+      <p>Siapkan display untuk satu butik, beberapa cabang, atau kebutuhan reseller. Kirim tipe, jumlah unit, finishing, dan kota tujuan agar penawaran sesuai dengan kebutuhan Anda.</p>
+      <a class="button button-dark" href={whatsapp} target="_blank" rel="noopener noreferrer">Minta Penawaran Grosir via WhatsApp</a>
+    </div>
+  </section>
+
+  <div class="sports-banner buying-banner">
+    <SiteImage src="/images/lookbook/premium-mannequin-showroom-moodboard.png" width={1280} alt="Referensi konsep showroom dengan beberapa model manekin" loading="lazy" decoding="async" />
+  </div>
+
+  <section class="section-shell detail-grid buying-details" aria-label="Panduan memilih dan memesan">
+    <div>
+      <h2>Rinci kebutuhan tiap toko</h2>
+      <p>Mulai dari satu unit atau susun pengadaan volume besar. Untuk beberapa cabang, cantumkan model dan jumlah per lokasi agar kebutuhan setiap ruang jelas.</p>
+    </div>
+    <div>
+      <h2>Pilih finishing dan base</h2>
+      <p>Bandingkan warna dan tekstur dengan pencahayaan toko. Sertakan referensi finishing dan kebutuhan base, termasuk luas tapak dan stabilitas yang diperlukan.</p>
+    </div>
+    <div>
+      <h2>Konfirmasi pengiriman</h2>
+      <p>Cantumkan kota tujuan untuk setiap cabang. Minta estimasi ongkir dan waktu pengiriman antar-kota bersama penawaran sebelum memesan.</p>
+    </div>
+  </section>
+
+  <h2 class="section-shell buying-catalog-heading">Pilihan katalog</h2>
+  <MannequinCatalog ids={['CS-01', 'CS-02', 'SP-01', 'DR-01', 'HG-01', 'RK-01']} heading={false} />
+
+  <nav class="section-shell buying-links" aria-label="Pilihan terkait">
+    <a href="/manekin-full-body/">Bandingkan manekin full body</a>
+    <a href="/kustom-finishing/">Pilihan finishing dan base</a>
+    <a href="/perlengkapan-display-toko-baju/">Perlengkapan display toko</a>
+    <a href="/jual-manekin-tangerang/">Jadwalkan kunjungan di Tangerang</a>
+    <a href="/katalog/">Buka katalog lengkap</a>
+  </nav>
+
+  <section class="section-shell faq-section buying-faq">
+    <h2>Pertanyaan sebelum memesan</h2>
+    {faq.map(({ question, answer }) => (
+      <details>
+        <summary>{question}</summary>
+        <p>{answer}</p>
+      </details>
+    ))}
+  </section>
+
+  <script type="application/ld+json" set:html={faqSchema} />
+</Layout>

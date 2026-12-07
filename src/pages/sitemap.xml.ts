@@ -6,6 +6,10 @@ export const prerender = true;
 const staticPages = [
   '/',
   '/katalog/',
+  '/grosir-manekin/',
+  '/manekin-full-body/',
+  '/jual-manekin-tangerang/',
+  '/manekin-hijab-gamis/',
   '/manekin-wanita/',
   '/manekin-pria/',
   '/manekin-jahit/',
@@ -28,7 +32,7 @@ function escapeXml(value: string) {
 
 export const GET: APIRoute = () => {
   const site = import.meta.env.SITE || 'https://jualmanekin.com';
-  const lastmod = '2026-10-06';
+  const lastmod = new Date().toISOString().slice(0, 10);
 
   const entries = [
     ...staticPages.map((pathname) => ({

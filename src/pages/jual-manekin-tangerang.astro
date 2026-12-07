@@ -1,0 +1,111 @@
+---
+import Layout from '../layouts/Layout.astro';
+import MannequinCatalog from '../components/MannequinCatalog.astro';
+import SiteImage from '../components/SiteImage.astro';
+import '../styles/buying-landing.css';
+
+export const prerender = true;
+
+const breadcrumbs = [
+  { name: 'Beranda', href: '/' },
+  { name: 'Toko Manekin Tangerang', href: '/jual-manekin-tangerang/' },
+];
+const whatsapp = `https://wa.me/628567840534?text=${encodeURIComponent("Halo Link Manekin, saya ingin cek produk dan membuat janji kunjungan ke studio di Kota Tangerang.\nProduk yang dicari:\nUsulan tanggal kunjungan:\nKota pengiriman:")}`;
+
+const faq = [
+  {
+    question: 'Di mana studio Link Manekin dan bagaimana cara berkunjung?',
+    answer: 'Studio Link Manekin berada di Kota Tangerang, Banten. Buat janji melalui WhatsApp sebelum berkunjung.',
+  },
+  {
+    question: 'Apakah melayani pengiriman ke Jakarta dan BSD?',
+    answer: 'Ya. Pengiriman meliputi Jakarta, Tangerang Selatan dan BSD, wilayah Jabodetabek lainnya, serta seluruh Indonesia.',
+  },
+  {
+    question: 'Apakah bisa memesan tanpa kunjungan?',
+    answer: 'Bisa. Konsultasikan model dan kota pengiriman melalui WhatsApp, atau cari produk Link Manekin di Tokopedia dan Shopee melalui tautan resmi di halaman ini.',
+  },
+];
+
+const faqSchema = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map(({ question, answer }) => ({
+    '@type': 'Question',
+    name: question,
+    acceptedAnswer: { '@type': 'Answer', text: answer },
+  })),
+});
+
+const localBusinessSchema = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'LocalBusiness',
+  '@id': new URL('/jual-manekin-tangerang/#studio', Astro.site),
+  name: 'Link Manekin Indonesia',
+  url: new URL('/jual-manekin-tangerang/', Astro.site),
+  telephone: '+62-856-7840-534',
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Kota Tangerang',
+    addressRegion: 'Banten',
+    addressCountry: 'ID',
+  },
+});
+---
+
+<Layout
+  title="Jual Manekin Tangerang & Jabodetabek"
+  description="Cari toko manekin di Tangerang? Pilih manekin pria, wanita dan perlengkapan display. Kunjungan workshop dengan janji temu. Hubungi WA."
+  image="/images/lookbook/premium-mannequin-showroom-moodboard.png"
+  imageAlt="Referensi penataan manekin dan perlengkapan display retail"
+  breadcrumbs={breadcrumbs}
+>
+  <section class="section-shell page-intro buying-intro">
+    <h1>Toko Manekin Tangerang – Melayani Jakarta dan Jabodetabek</h1>
+    <div class="intro-bottom">
+      <p>Cari manekin pria, wanita, atau perlengkapan display di Tangerang? Konsultasikan kebutuhan toko dan atur janji sebelum datang ke studio di Kota Tangerang, Banten.</p>
+      <a class="button button-dark" href={whatsapp} target="_blank" rel="noopener noreferrer">Cek Produk & Jadwalkan Kunjungan</a>
+    </div>
+  </section>
+
+  <div class="sports-banner buying-banner">
+    <SiteImage src="/images/lookbook/premium-mannequin-showroom-moodboard.png" width={1280} alt="Referensi penataan manekin dan perlengkapan display retail" loading="lazy" decoding="async" />
+  </div>
+
+  <section class="section-shell detail-grid buying-details" aria-label="Panduan memilih dan memesan">
+    <div>
+      <h2>Kunjungan ke studio</h2>
+      <p>Hubungi WhatsApp untuk membuat janji di studio Kota Tangerang. Sertakan produk yang ingin dibahas dan waktu kunjungan yang diusulkan.</p>
+    </div>
+    <div>
+      <h2>Pengiriman Jabodetabek</h2>
+      <p>Pengiriman mencakup Kota Tangerang, Tangerang Selatan dan BSD, Jakarta, Bekasi, Depok, serta Bogor. Cantumkan jumlah unit dan kota tujuan untuk meminta estimasi.</p>
+    </div>
+    <div>
+      <h2>Belanja di marketplace resmi</h2>
+      <p>Cari produk PT Link Manekin Indonesia melalui <a href="https://www.tokopedia.com/find/pt-link-manekin-indonesia">Tokopedia</a> atau <a href="https://shopee.co.id/search?keyword=pt%20link%20manekin%20indonesia">Shopee</a>.</p>
+    </div>
+  </section>
+
+  <h2 class="section-shell buying-catalog-heading">Pilihan katalog</h2>
+  <MannequinCatalog ids={['CS-01', 'CS-02', 'DR-01', 'HG-01', 'RK-01']} heading={false} />
+
+  <nav class="section-shell buying-links" aria-label="Pilihan terkait">
+    <a href="/katalog/">Lihat katalog lengkap</a>
+    <a href="/grosir-manekin/">Minta penawaran grosir</a>
+    <a href="/kontak/">Kanal kontak resmi</a>
+  </nav>
+
+  <section class="section-shell faq-section buying-faq">
+    <h2>Pertanyaan sebelum memesan</h2>
+    {faq.map(({ question, answer }) => (
+      <details>
+        <summary>{question}</summary>
+        <p>{answer}</p>
+      </details>
+    ))}
+  </section>
+
+  <script type="application/ld+json" set:html={faqSchema} />
+  <script type="application/ld+json" set:html={localBusinessSchema} />
+</Layout>

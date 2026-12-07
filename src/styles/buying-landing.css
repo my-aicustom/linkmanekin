@@ -1,0 +1,126 @@
+.buying-intro.page-intro {
+  padding-block: clamp(32px, 5vw, 72px) clamp(28px, 4vw, 56px);
+}
+
+.buying-intro.page-intro h1 {
+  max-width: 22ch;
+  font-size: clamp(38px, 6vw, 84px);
+  overflow-wrap: anywhere;
+}
+
+.buying-intro .intro-bottom p,
+.buying-details p,
+.buying-faq details p,
+.buying-comparison p {
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+.buying-intro .button {
+  min-height: 48px;
+  max-width: 100%;
+  font-size: 13px;
+  text-align: center;
+}
+
+.buying-banner.sports-banner {
+  height: clamp(200px, 35vw, 460px);
+}
+
+.buying-details a,
+.buying-links a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.buying-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+  padding-block: 20px;
+  border-block: 1px solid var(--line);
+}
+
+.buying-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 14px;
+}
+
+.buying-comparison {
+  padding-block: 26px 44px;
+}
+
+.buying-models {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 16px 24px;
+  margin-block: 24px;
+}
+
+.buying-models article {
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+}
+
+.buying-models h3 {
+  font-family: var(--font-display);
+  font-size: 32px;
+  line-height: 1.1;
+  margin-bottom: 8px;
+}
+
+.buying-models dl {
+  margin-top: 16px;
+  font-size: 14px;
+}
+
+.buying-models dt {
+  font-weight: 600;
+}
+
+.buying-models dd {
+  margin: 2px 0 10px;
+}
+
+.buying-catalog-heading + .catalog-section {
+  padding-top: 24px;
+}
+
+.site-header .header-quote {
+  padding-inline-end: 8px;
+}
+
+/* Give the quote button its own space below the clickable product photo. */
+.catalog-section .product-image {
+  aspect-ratio: auto;
+  padding-bottom: 68px;
+}
+
+.catalog-section .image-button {
+  aspect-ratio: 0.75;
+  height: auto;
+}
+
+.catalog-section .image-button img {
+  aspect-ratio: inherit;
+}
+
+.catalog-section .product-plus {
+  width: 48px;
+  height: 48px;
+}
+
+.buying-faq summary {
+  font-size: 15px;
+}
+
+@media (max-width: 768px) {
+  .buying-intro .intro-bottom {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 18px;
+  }
+}
