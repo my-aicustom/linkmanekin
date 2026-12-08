@@ -43,17 +43,56 @@ export function getAdsAttribution(): Attribution {
   return { ...attribution };
 }
 
-export function pushWhatsAppLeadEvent(details: Record<string, unknown>) {
+export function pushTrackingEvent(
+  eventName: string,
+  details: Record<string, unknown> = {},
+) {
   const adsWindow: AdsWindow = window;
   const attr = getAdsAttribution();
   (adsWindow.dataLayer ??= []).push({
-    event: 'whatsapp_click',
+    event: eventName,
     page_path: window.location.pathname,
     page_title: document.title,
     has_gclid: Boolean(attr.gclid),
     ...(attr.gclid ? { gclid: attr.gclid } : {}),
     ...details,
   });
+}
+
+export function pushWhatsAppLeadEvent(details: Record<string, unknown>) {
+  pushTrackingEvent('whatsapp_click', details);
+}
+
+const OUTBOUND_HOSTS: Array<[string, string]> = [
+  ['shopee.co.id', 'shopee'],
+  ['tokopedia.com', 'tokopedia'],
+  ['instagram.com', 'instagram'],
+  ['tiktok.com', 'tiktok'],
+];
+
+function matchDomain(hostname: string, domain: string): boolean {
+  return hostname === domain || hostname.endsWith(`.${domain}`);
+}
+
+function detectOutboundChannel(anchor: HTMLAnchorElement): string | null {
+  try {
+    const parsed = new URL(anchor.href, window.location.origin);
+    const host = parsed.hostname.toLowerCase();
+    for (const [domain, channel] of OUTBOUND_HOSTS) {
+      if (matchDomain(host, domain)) return channel;
+    }
+    if (
+      host === 'maps.app.goo.gl' ||
+      host === 'maps.google.com' ||
+      ((matchDomain(host, 'google.com') || matchDomain(host, 'google.co.id')) &&
+        parsed.pathname.startsWith('/maps'))
+    ) {
+      return 'google_maps';
+    }
+  } catch {
+    return null;
+  }
+  return null;
 }
 
 export function openWhatsAppLead(url: string) {
@@ -67,15 +106,54 @@ export function openWhatsAppLead(url: string) {
   anchor.remove();
 }
 
+function ctaLabel(el: Element): string {
+  return (el.textContent || '').trim() || el.getAttribute('aria-label')?.trim() || '';
+}
+
 document.addEventListener('click', (event) => {
   if (!(event.target instanceof Element)) return;
-  const anchor = event.target.closest<HTMLAnchorElement>('a[href*="wa.me/"]');
-  if (!anchor || anchor.hasAttribute('data-tracked-lead') || anchor.hostname !== 'wa.me') return;
-  pushWhatsAppLeadEvent({
-    lead_source: 'wa_link',
-    link_url: anchor.href,
-    cta_text: (anchor.textContent || '').trim(),
-  });
+
+  const quoteBtn = event.target.closest<HTMLElement>('[data-quote-open]');
+  if (quoteBtn) {
+    pushTrackingEvent('quote_modal_open', {
+      product_id: quoteBtn.dataset.quoteOpen || '',
+      cta_text: ctaLabel(quoteBtn),
+    });
+  }
+
+  const specBtn = event.target.closest<HTMLElement>('[data-spec-open]');
+  if (specBtn) {
+    const productName =
+      specBtn
+        .closest('article, .card, li, section')
+        ?.querySelector('h2, h3, h4')
+        ?.textContent?.trim() || '';
+    pushTrackingEvent('view_product_spec', {
+      product_id: specBtn.dataset.specOpen || '',
+      product_name: productName,
+      cta_text: ctaLabel(specBtn),
+    });
+  }
+
+  const anchor = event.target.closest<HTMLAnchorElement>('a[href]');
+  if (!anchor) return;
+  if (anchor.hostname === 'wa.me' && !anchor.hasAttribute('data-tracked-lead')) {
+    pushWhatsAppLeadEvent({
+      lead_source: 'wa_link',
+      link_url: anchor.href,
+      cta_text: ctaLabel(anchor),
+    });
+    return;
+  }
+
+  const channel = detectOutboundChannel(anchor);
+  if (channel) {
+    pushTrackingEvent('outbound_channel_click', {
+      channel,
+      link_url: anchor.href,
+      cta_text: ctaLabel(anchor),
+    });
+  }
 });
 
 document.querySelectorAll<HTMLFormElement>('form[data-inline-rfq]').forEach((form) => {
