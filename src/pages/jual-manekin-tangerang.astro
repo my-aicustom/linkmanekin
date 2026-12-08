@@ -1,5 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import ComparisonTable from '../components/ComparisonTable.astro';
+import InlineRfqForm from '../components/InlineRfqForm.astro';
 import MannequinCatalog from '../components/MannequinCatalog.astro';
 import SiteImage from '../components/SiteImage.astro';
 import '../styles/buying-landing.css';
@@ -24,6 +26,22 @@ const faq = [
   {
     question: 'Apakah bisa memesan tanpa kunjungan?',
     answer: 'Bisa. Konsultasikan model dan kota pengiriman melalui WhatsApp, atau cari produk Link Manekin di Tokopedia dan Shopee melalui tautan resmi di halaman ini.',
+  },
+  {
+    question: 'Sedang mencari toko manekin Tangsel atau tempat yang jual manekin BSD?',
+    answer: 'Studio Link Manekin berada di Kota Tangerang. Untuk toko di Tangsel atau BSD, kirim daftar model dan alamat untuk mengecek estimasi pengiriman.',
+  },
+  {
+    question: 'Sedang membandingkan toko manekin Jakarta dan Tangerang?',
+    answer: 'Jika Anda mencari tempat yang jual manekin Jakarta dan sekitarnya, Anda bisa memesan dari studio Tangerang. Sebutkan kecamatan tujuan agar biaya kirim bisa dihitung.',
+  },
+  {
+    question: 'Bagaimana cara pesan dari supplier manekin Tangerang untuk beberapa cabang?',
+    answer: 'Jika Anda mencari tempat yang jual manekin Jabodetabek, siapkan model, jumlah unit, dan kota tujuan per cabang. Kami bisa membahas penawaran untuk beberapa lokasi sekaligus.',
+  },
+  {
+    question: 'Bagaimana cara cek tempat yang jual manekin terdekat sebelum berangkat?',
+    answer: 'Jika studio Kota Tangerang mudah dijangkau dari lokasi Anda, hubungi kami untuk memastikan model yang ingin dilihat dan membuat janji kunjungan.',
   },
 ];
 
@@ -64,7 +82,10 @@ const localBusinessSchema = JSON.stringify({
     <h1>Toko Manekin Tangerang – Melayani Jakarta dan Jabodetabek</h1>
     <div class="intro-bottom">
       <p>Cari manekin pria, wanita, atau perlengkapan display di Tangerang? Konsultasikan kebutuhan toko dan atur janji sebelum datang ke studio di Kota Tangerang, Banten.</p>
-      <a class="button button-dark" href={whatsapp} target="_blank" rel="noopener noreferrer">Cek Produk & Jadwalkan Kunjungan</a>
+      <div class="buying-cta-group">
+        <a class="button button-dark" href={whatsapp} target="_blank" rel="noopener noreferrer">Cek Produk & Jadwalkan Kunjungan</a>
+        <a class="button button-outline" href="#minta-penawaran">Isi Formulir Penawaran</a>
+      </div>
     </div>
   </section>
 
@@ -86,6 +107,28 @@ const localBusinessSchema = JSON.stringify({
       <p>Cari produk PT Link Manekin Indonesia melalui <a href="https://www.tokopedia.com/find/pt-link-manekin-indonesia">Tokopedia</a> atau <a href="https://shopee.co.id/search?keyword=pt%20link%20manekin%20indonesia">Shopee</a>.</p>
     </div>
   </section>
+
+  <ComparisonTable
+    heading="Pilih cara pesan berdasarkan lokasi"
+    intro="Sedang mencari toko manekin terdekat? Sebagai studio yang jual manekin Tangerang dan melayani Jabodetabek, kami bisa membantu Anda memilih antara kunjungan dengan janji temu dan pengiriman ke toko."
+    columns={["Area","Cara pesan","Siapkan sebelum menghubungi"]}
+    rows={[
+      ["Kota Tangerang","Jadwalkan kunjungan workshop untuk membahas pilihan display.","Model yang ingin dicek dan usulan waktu kunjungan."],
+      ["Tangsel dan BSD","Konsultasikan model via WhatsApp dan minta estimasi pengiriman ke toko.","Alamat di Tangerang Selatan atau BSD, kode model, dan jumlah unit."],
+      ["Jakarta","Pesan dari studio Tangerang untuk pengiriman ke wilayah Jakarta.","Kecamatan tujuan dan detail akses bongkar muat jika diperlukan."],
+      ["Bekasi, Depok, dan Bogor","Minta penawaran pengiriman sesuai alamat tujuan.","Jumlah unit dan kota pengiriman."],
+    ]}
+    footnote="Link Manekin melayani pembelian satuan dan grosir manekin Tangerang dengan penawaran sesuai jumlah serta tujuan pengiriman."
+  />
+
+  <InlineRfqForm
+    id="minta-penawaran"
+    pageTag="jual-manekin-tangerang"
+    heading="Cek produk dan minta penawaran"
+    intro="Isi kebutuhan toko dan kota pengiriman. Untuk kunjungan studio, sertakan usulan tanggal di catatan."
+    defaultCategory="Manekin dan display toko"
+    categories={["Manekin dan display toko","Manekin full body","Pengadaan grosir","Perlengkapan display"]}
+  />
 
   <h2 class="section-shell buying-catalog-heading">Pilihan katalog</h2>
   <MannequinCatalog ids={['CS-01', 'CS-02', 'DR-01', 'HG-01', 'RK-01']} heading={false} />

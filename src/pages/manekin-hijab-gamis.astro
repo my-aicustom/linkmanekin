@@ -1,5 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import ComparisonTable from '../components/ComparisonTable.astro';
+import InlineRfqForm from '../components/InlineRfqForm.astro';
 import MannequinCatalog from '../components/MannequinCatalog.astro';
 import SiteImage from '../components/SiteImage.astro';
 import '../styles/buying-landing.css';
@@ -25,6 +27,14 @@ const faq = [
     question: 'Kapan sebaiknya memakai torso dressmaker?',
     answer: 'Torso membantu menonjolkan draping dan detail bagian atas. Untuk menampilkan jatuh gamis hingga kelim, pertimbangkan manekin full body.',
   },
+  {
+    question: 'Apakah Link Manekin jual manekin gamis untuk etalase beberapa cabang?',
+    answer: 'Ya. Sertakan jumlah unit manekin gamis per cabang dan ukuran koleksi yang akan dipajang agar model dan finishing bisa dipilih sesuai kebutuhan.',
+  },
+  {
+    question: 'Bagaimana cara cek harga manekin hijab?',
+    answer: 'Kirim pilihan model, jumlah unit, finishing, dan kota pengiriman. Sertakan cara Anda ingin membingkai hijab agar kami bisa membantu mengecek model yang sesuai.',
+  },
 ];
 
 const faqSchema = JSON.stringify({
@@ -49,7 +59,10 @@ const faqSchema = JSON.stringify({
     <h1>Jual Manekin Hijab dan Gamis untuk Butik Muslim</h1>
     <div class="intro-bottom">
       <p>Tentukan bentuk display dari panjang gamis atau abaya, jatuh kain, dan cara hijab dibingkai. Kirim foto koleksi atau ukuran sampel untuk membahas model dan kebutuhan unit.</p>
-      <a class="button button-dark" href={whatsapp} target="_blank" rel="noopener noreferrer">Minta Rekomendasi Manekin Butik</a>
+      <div class="buying-cta-group">
+        <a class="button button-dark" href={whatsapp} target="_blank" rel="noopener noreferrer">Minta Rekomendasi Manekin Butik</a>
+        <a class="button button-outline" href="#minta-penawaran">Isi Formulir Penawaran</a>
+      </div>
     </div>
   </section>
 
@@ -71,6 +84,27 @@ const faqSchema = JSON.stringify({
       <p>Gunakan full body untuk satu set busana, torso dressmaker untuk draping atau detail atasan, serta hanger kayu dan gawangan untuk menata varian koleksi.</p>
     </div>
   </section>
+
+  <ComparisonTable
+    heading="Pilih display sesuai koleksi butik"
+    intro="Saat memilih manekin butik hijab, tentukan bagian koleksi yang ingin ditonjolkan, mulai dari lilitan hijab hingga jatuh gamis dan abaya."
+    columns={["Pilihan","Cocok untuk","Yang perlu dicek"]}
+    rows={[
+      ["Manekin full body hijab","Manekin display gamis untuk memperlihatkan siluet busana hingga kelim.","Tinggi bahu, posisi base, serta bentuk kepala untuk styling hijab."],
+      ["Torso dressmaker","Detail draping, bordir, dan aksesori pada bagian atas.","Lebar bahu dan bentuk leher untuk menata kain."],
+      ["Koleksi butik muslim","Paduan manekin baju muslim, hanger, dan gawangan untuk menampilkan beberapa varian.","Ruang display, warna finishing, dan jumlah tampilan."],
+    ]}
+    footnote="Untuk memilih manekin wanita untuk gamis atau manekin abaya, ukur dari bahu hingga kelim pada pakaian sampel."
+  />
+
+  <InlineRfqForm
+    id="minta-penawaran"
+    pageTag="manekin-hijab-gamis"
+    heading="Minta penawaran manekin butik muslim"
+    intro="Sebutkan jenis koleksi, perkiraan jumlah, dan kota pengiriman. Tambahkan ukuran pakaian sampel jika sudah ada."
+    defaultCategory="Manekin hijab dan gamis"
+    categories={["Manekin hijab dan gamis","Manekin full body","Torso dressmaker","Perlengkapan display"]}
+  />
 
   <h2 class="section-shell buying-catalog-heading">Pilihan katalog</h2>
   <MannequinCatalog ids={['CS-01', 'DR-01', 'HG-01', 'RK-01']} heading={false} />

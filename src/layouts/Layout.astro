@@ -143,12 +143,32 @@ const schema = JSON.stringify({
   '@context': 'https://schema.org',
   '@graph': graph,
 });
+const gtmId = (import.meta.env.PUBLIC_GTM_ID || '').trim();
+const gadsId = (import.meta.env.PUBLIC_GOOGLE_ADS_ID || '').trim();
+const hasGtm = /^GTM-[A-Z0-9]+$/i.test(gtmId) && !/^GTM-X+$/i.test(gtmId);
+const hasGoogleTag = /^(AW|G)-[A-Z0-9]+$/i.test(gadsId);
 ---
 
 <!doctype html>
 <html lang="id">
   <head>
     <meta charset="UTF-8" />
+    <script is:inline>window.dataLayer = window.dataLayer || [];</script>
+    {hasGtm && <script is:inline define:vars={{ gtmId }}>
+      window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
+      const tagManager = document.createElement('script');
+      tagManager.async = true;
+      tagManager.src = 'https://www.googletagmanager.com/gtm.js?id=' + gtmId;
+      document.head.append(tagManager);
+    </script>}
+    {hasGoogleTag && <>
+      <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${gadsId}`}></script>
+      <script is:inline define:vars={{ gadsId }}>
+        window.gtag = function () { window.dataLayer.push(arguments); };
+        window.gtag('js', new Date());
+        window.gtag('config', gadsId);
+      </script>
+    </>}
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#faf8f5" />
     <meta name="color-scheme" content="light" />
@@ -190,6 +210,13 @@ const schema = JSON.stringify({
     <script type="application/ld+json" set:html={schema} />
   </head>
   <body id="top">
+    {hasGtm && <noscript><iframe
+      src={`https://www.googletagmanager.com/ns.html?id=${gtmId}`}
+      title="Google Tag Manager"
+      width="0"
+      height="0"
+      hidden
+    ></iframe></noscript>}
     <a class="skip-link" href="#main">Lewati ke konten</a>
     <Header />
     <main id="main">
@@ -200,6 +227,7 @@ const schema = JSON.stringify({
     <SpecDrawer />
     <WhatsAppQuoteModal />
     <script>
+      import '../scripts/ads-tracking';
       import '../scripts/showroom';
       import '../scripts/motion';
     </script>

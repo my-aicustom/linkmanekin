@@ -6,6 +6,8 @@ import MannequinCatalog from '../components/MannequinCatalog.astro';
 import CustomFinishingSection from '../components/CustomFinishingSection.astro';
 import LookbookGallery from '../components/LookbookGallery.astro';
 import SocialShowcase from '../components/SocialShowcase.astro';
+import ComparisonTable from '../components/ComparisonTable.astro';
+import InlineRfqForm from '../components/InlineRfqForm.astro';
 import { articles } from '../data/articles';
 import { readHomepageConfig } from '../lib/homepage-store';
 import '../styles/rc2.css';
@@ -118,6 +120,27 @@ const { announcement, sections, manifesto, studio, journal } = homepage;
       </div>
     </section>
   )}
+
+  <ComparisonTable
+    eyebrow="PANDUAN BELANJA"
+    heading="Pilih bentuk sesuai koleksi"
+    intro="Link Manekin adalah toko manekin untuk butik, distro, dan studio jahit. Kami jual manekin baju untuk etalase serta torso untuk ruang kerja. Sebelum beli manekin, siapkan ukuran sampel pakaian dan cek ruang untuk alasnya."
+    columns={['Kebutuhan', 'Bentuk yang bisa dipertimbangkan', 'Yang perlu dicek']}
+    rows={[
+      ['Manekin toko baju', 'Full body untuk menampilkan satu set busana, termasuk bawahan dan sepatu.', 'Tinggi etalase, ukuran alas, dan ruang untuk mengganti busana.'],
+      ['Display atasan dan dress', 'Torso untuk memusatkan perhatian pada potongan bagian atas.', 'Lebar bahu, panjang torso, dan tinggi tiang.'],
+      ['Draping dan fitting', 'Dressmaker dengan permukaan sesuai cara kerja penjahit.', 'Ukuran pola, lapisan untuk jarum, dan stabilitas stand.'],
+    ]}
+    footnote="Bila sedang membandingkan toko patung manekin, mintalah ukuran dan foto model yang sama sebagai acuan. Kami jual patung manekin dengan pilihan bentuk dan finishing yang dapat dibahas untuk kebutuhan display Anda."
+  />
+
+  <InlineRfqForm
+    heading="Minta penawaran manekin"
+    intro="Sebutkan busana yang ingin ditampilkan, jumlah yang dibutuhkan, dan kota tujuan. Kami bisa membahas bentuk yang sesuai sekaligus mengecek ketersediaan."
+    defaultCategory="Manekin display toko"
+    categories={['Manekin display toko', 'Manekin full body', 'Manekin jahit', 'Manekin olahraga', 'Hanger dan gawangan']}
+    pageTag="homepage"
+  />
 
   {sections.social && <SocialShowcase content={homepage.social} />}
 </Layout>

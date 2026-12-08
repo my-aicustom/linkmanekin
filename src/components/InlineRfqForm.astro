@@ -1,0 +1,86 @@
+---
+import '../styles/ads-rfq.css';
+
+interface Props {
+  id?: string;
+  eyebrow?: string;
+  heading: string;
+  intro: string;
+  defaultCategory: string;
+  categories: string[];
+  ctaLabel?: string;
+  intentLabel?: string;
+  pageTag: string;
+  note?: string;
+  namePlaceholder?: string;
+  cityPlaceholder?: string;
+  notesPlaceholder?: string;
+}
+
+const {
+  id = 'minta-penawaran',
+  eyebrow,
+  heading,
+  intro,
+  defaultCategory,
+  categories,
+  ctaLabel = 'Minta penawaran via WhatsApp',
+  intentLabel,
+  pageTag,
+  note,
+  namePlaceholder = 'Contoh: Butik Nara',
+  cityPlaceholder = 'Contoh: Kota Tangerang',
+  notesPlaceholder = 'Contoh: model, finishing, atau waktu pengiriman',
+} = Astro.props;
+const fieldId = (field: string) => `${id}-${pageTag}-${field}`.replace(/[^a-z0-9_-]/gi, '-');
+const quantities = [
+  '1-3 unit (Satuan)',
+  '4-10 unit (Butik / Toko)',
+  '11-30 unit (Multi-cabang / Proyek)',
+  '30+ unit (Grosir / Reseller)',
+];
+---
+
+<section class="section-shell rfq-section" id={id} aria-labelledby={fieldId('title')}>
+  <div class="rfq-panel">
+    <div class="cmp-head">
+      {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+      <h2 id={fieldId('title')}>{heading}</h2>
+      <p>{intro}</p>
+    </div>
+    <form class="rfq-form" data-inline-rfq data-phone="628567840534" data-intent={intentLabel || defaultCategory} data-page-tag={pageTag} novalidate>
+      <div class="rfq-grid">
+        <div class="rfq-field">
+          <label for={fieldId('business')}>Nama / toko (wajib)</label>
+          <input id={fieldId('business')} name="business" required placeholder={namePlaceholder} />
+        </div>
+        <div class="rfq-field">
+          <label for={fieldId('category')}>Kategori</label>
+          <select id={fieldId('category')} name="category">
+            {categories.map(cat => <option selected={cat === defaultCategory}>{cat}</option>)}
+          </select>
+        </div>
+        <div class="rfq-field">
+          <label for={fieldId('quantity')}>Perkiraan jumlah</label>
+          <select id={fieldId('quantity')} name="quantity">
+            {quantities.map(quantity => <option>{quantity}</option>)}
+          </select>
+        </div>
+        <div class="rfq-field">
+          <label for={fieldId('city')}>Kota pengiriman (wajib)</label>
+          <input id={fieldId('city')} name="city" autocomplete="address-level2" required placeholder={cityPlaceholder} />
+        </div>
+        <div class="rfq-field rfq-field-full">
+          <label for={fieldId('notes')}>Catatan (opsional)</label>
+          <textarea id={fieldId('notes')} name="notes" placeholder={notesPlaceholder}></textarea>
+        </div>
+      </div>
+      <p class="rfq-error" id={fieldId('error')} data-rfq-error hidden role="alert"></p>
+      <div class="rfq-actions">
+        <button type="submit" class="rfq-submit">{ctaLabel}</button>
+        <p class="rfq-note">{note || 'Studio di Kota Tangerang (kunjungan dengan janji temu) · Pengiriman seluruh Indonesia'}</p>
+      </div>
+    </form>
+    <noscript><a class="button button-dark" href="https://wa.me/628567840534" target="_blank" rel="noopener noreferrer">Hubungi via WhatsApp</a></noscript>
+  </div>
+</section>

@@ -1,6 +1,8 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import MannequinCatalog from '../components/MannequinCatalog.astro';
+import ComparisonTable from '../components/ComparisonTable.astro';
+import InlineRfqForm from '../components/InlineRfqForm.astro';
 ---
 
 <Layout
@@ -50,6 +52,22 @@ import MannequinCatalog from '../components/MannequinCatalog.astro';
     </div>
   </div>
   <MannequinCatalog category="Sports" />
+  <ComparisonTable
+    heading="Pilih pose sesuai koleksi olahraga"
+    intro="Link Manekin jual manekin olahraga untuk etalase running, yoga, dan athleisure. Bandingkan ruang yang dibutuhkan pose dan bagian busana yang ingin ditonjolkan."
+    columns={['Model', 'Cocok untuk', 'Cek sebelum pesan']}
+    rows={[
+      ['The Sprinter', 'Manekin pose lari untuk memperlihatkan potongan jersey dan celana saat melangkah.', 'Ukur kedalaman etalase dan cek ruang untuk kaki serta base.'],
+      ['The Balance', 'Manekin sports untuk set yoga dan athleisure dengan penekanan pada siluet.', 'Cek lebar ruang untuk pose serta ukuran sampel atasan dan legging.'],
+    ]}
+  />
+  <InlineRfqForm
+    heading="Minta penawaran sports mannequin"
+    intro="Untuk memilih manekin display baju olahraga, tulis jenis koleksi, model yang diminati, dan ukuran area display jika sudah ada."
+    defaultCategory="Manekin olahraga"
+    categories={['Manekin olahraga', 'Manekin olahraga dengan finishing khusus']}
+    pageTag="sports-mannequin"
+  />
   <section class="section-shell faq-section">
     <p class="eyebrow">BEFORE YOU CHOOSE</p>
     <h2 style="margin-top:18px">
@@ -61,6 +79,13 @@ import MannequinCatalog from '../components/MannequinCatalog.astro';
         Mulai dari fungsi utama busana. Sprint menekankan energi running;
         bentuk balance memberi konteks untuk yoga dan athleisure. Periksa area
         display serta kecocokan sampel busana sebelum pemesanan.
+      </p>
+    </details>
+    <details>
+      <summary>Apakah Link Manekin jual sports mannequin untuk etalase pop-up?</summary>
+      <p>
+        Sebutkan ukuran area, akses masuk venue, dan jadwal pemasangan. Studio
+        akan mengonfirmasi model, base, dan ketersediaan pada penawaran.
       </p>
     </details>
     <details>

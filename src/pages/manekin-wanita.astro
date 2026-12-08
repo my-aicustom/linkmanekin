@@ -2,6 +2,8 @@
 import SiteImage from '../components/SiteImage.astro';
 import Layout from '../layouts/Layout.astro';
 import MannequinCatalog from '../components/MannequinCatalog.astro';
+import ComparisonTable from '../components/ComparisonTable.astro';
+import InlineRfqForm from '../components/InlineRfqForm.astro';
 ---
 
 <Layout
@@ -71,9 +73,32 @@ import MannequinCatalog from '../components/MannequinCatalog.astro';
 
   <MannequinCatalog category="Casual" ids={['CS-01']} heading={false} />
 
+  <ComparisonTable
+    eyebrow="PANDUAN DISPLAY BUTIK"
+    heading="Full body atau torso untuk koleksi wanita?"
+    intro="Kami jual manekin wanita untuk menampilkan dress, kebaya, dan busana sehari-hari. Pilih bentuk manekin butik berdasarkan bagian pakaian yang ingin ditonjolkan dan ukuran area display."
+    columns={['Bentuk', 'Cocok untuk', 'Ukuran yang perlu dicocokkan']}
+    rows={[
+      ['Manekin wanita full body', 'Busana utuh untuk etalase, seperti set kebaya dengan kain atau dress dengan sepatu.', 'Tinggi total, lingkar badan, dan ruang alas.'],
+      ['Torso dress', 'Detail bahu, garis pinggang, atau bagian atas dress untuk display dekat pengunjung.', 'Lebar bahu, ukuran dada, panjang torso, dan tinggi tiang.'],
+    ]}
+  />
+
+  <InlineRfqForm
+    heading="Cek harga manekin wanita"
+    intro="Kami jual manekin butik untuk kebutuhan display satu model maupun beberapa titik. Sertakan jenis busana, ukuran sampel, dan jumlah unit agar model dan finishing bisa dibahas."
+    defaultCategory="Manekin wanita"
+    categories={['Manekin wanita', 'Manekin wanita full body', 'Torso dress', 'Manekin hijab dan gamis']}
+    pageTag="manekin-wanita"
+  />
+
   <section class="section-shell faq-section">
     <p class="eyebrow">BEFORE YOU ORDER</p>
     <h2>Yang perlu dikonfirmasi <em>sebelum produksi.</em></h2>
+    <details>
+      <summary>Apakah Link Manekin jual manekin perempuan untuk koleksi kebaya?</summary>
+      <p>Silakan kirim ukuran sampel kebaya dan jenis bawahan yang akan dipajang. Kami dapat membahas model yang memberi ruang pada detail bahu dan memperlihatkan jatuh kain.</p>
+    </details>
     <details>
       <summary>Apakah manekin wanita harus mengikuti ukuran pakaian paling kecil?</summary>
       <p>

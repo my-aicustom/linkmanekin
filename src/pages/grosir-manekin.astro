@@ -1,5 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import ComparisonTable from '../components/ComparisonTable.astro';
+import InlineRfqForm from '../components/InlineRfqForm.astro';
 import MannequinCatalog from '../components/MannequinCatalog.astro';
 import SiteImage from '../components/SiteImage.astro';
 import '../styles/buying-landing.css';
@@ -25,6 +27,18 @@ const faq = [
     question: 'Apakah bisa kirim ke luar Jabodetabek?',
     answer: 'Link Manekin melayani pengiriman ke seluruh Indonesia. Cantumkan kota tujuan agar ongkir dan estimasi waktu dapat dikonfirmasi.',
   },
+  {
+    question: 'Apakah Link Manekin jual manekin grosir untuk butik dan reseller?',
+    answer: 'Ya. Layanan grosir patung manekin meliputi pengadaan untuk beberapa cabang serta pemesanan untuk dijual kembali. Sertakan kode model dan jumlah saat meminta penawaran.',
+  },
+  {
+    question: 'Apa yang perlu dibandingkan saat memilih distributor manekin?',
+    answer: 'Selain harga, cek proporsi, base, finishing dan estimasi pengiriman. Sebagai supplier manekin Indonesia, Link Manekin membahas kebutuhan itu bersama Anda sebelum menyusun penawaran.',
+  },
+  {
+    question: 'Bagaimana jika pesanan perlu dikerjakan oleh pabrik manekin?',
+    answer: 'Untuk kebutuhan khusus, Link Manekin membantu mengoordinasikan spesifikasi dengan workshop atau produsen manekin yang menangani pengerjaan. Konfirmasikan pilihan finishing dan estimasi pengerjaan sebelum memesan.',
+  },
 ];
 
 const faqSchema = JSON.stringify({
@@ -49,7 +63,10 @@ const faqSchema = JSON.stringify({
     <h1>Supplier & Grosir Manekin untuk Toko, Brand dan Reseller</h1>
     <div class="intro-bottom">
       <p>Siapkan display untuk satu butik, beberapa cabang, atau kebutuhan reseller. Kirim tipe, jumlah unit, finishing, dan kota tujuan agar penawaran sesuai dengan kebutuhan Anda.</p>
-      <a class="button button-dark" href={whatsapp} target="_blank" rel="noopener noreferrer">Minta Penawaran Grosir via WhatsApp</a>
+      <div class="buying-cta-group">
+        <a class="button button-dark" href={whatsapp} target="_blank" rel="noopener noreferrer">Minta Penawaran Grosir via WhatsApp</a>
+        <a class="button button-outline" href="#minta-penawaran">Isi Formulir Penawaran</a>
+      </div>
     </div>
   </section>
 
@@ -71,6 +88,27 @@ const faqSchema = JSON.stringify({
       <p>Cantumkan kota tujuan untuk setiap cabang. Minta estimasi ongkir dan waktu pengiriman antar-kota bersama penawaran sebelum memesan.</p>
     </div>
   </section>
+
+  <ComparisonTable
+    heading="Bandingkan kebutuhan pengadaan"
+    intro="Sebagai supplier manekin butik dan toko fashion, Link Manekin menyiapkan penawaran sesuai tujuan display, pilihan finishing, dan tujuan pengiriman."
+    columns={["Kebutuhan","Cocok untuk","Data untuk penawaran"]}
+    rows={[
+      ["Satuan butik","Mencoba satu model di etalase atau mengganti unit lama.","Kode model, ukuran area display, dan finishing."],
+      ["Grosir multi-cabang","Menata beberapa etalase dengan model yang seragam.","Daftar manekin grosir, jumlah unit dan alamat per cabang."],
+      ["Manekin untuk reseller","Memilih model untuk ditawarkan kembali ke pelanggan.","Model prioritas, variasi finishing, dan perkiraan jumlah."],
+    ]}
+    footnote="Harga manekin grosir disusun dari model, jumlah unit, dan finishing yang Anda pilih."
+  />
+
+  <InlineRfqForm
+    id="minta-penawaran"
+    pageTag="grosir-manekin"
+    heading="Minta penawaran grosir"
+    intro="Pilih kategori dan perkiraan jumlah. Tambahkan pembagian unit per cabang di catatan jika ada."
+    defaultCategory="Pengadaan grosir"
+    categories={["Pengadaan grosir","Full body","Torso dressmaker","Perlengkapan display"]}
+  />
 
   <h2 class="section-shell buying-catalog-heading">Pilihan katalog</h2>
   <MannequinCatalog ids={['CS-01', 'CS-02', 'SP-01', 'DR-01', 'HG-01', 'RK-01']} heading={false} />

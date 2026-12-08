@@ -1,5 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import ComparisonTable from '../components/ComparisonTable.astro';
+import InlineRfqForm from '../components/InlineRfqForm.astro';
 import MannequinCatalog from '../components/MannequinCatalog.astro';
 import { products } from '../data/products';
 import '../styles/buying-landing.css';
@@ -34,6 +36,14 @@ const faq = [
     question: 'Bagaimana cara cek harga manekin full body?',
     answer: 'Kirim kode model, jumlah unit, finishing, dan kota pengiriman melalui WhatsApp untuk meminta penawaran.',
   },
+  {
+    question: 'Kapan sebaiknya memilih manekin seluruh badan?',
+    answer: 'Pilih manekin badan penuh untuk memperlihatkan cara atasan, bawahan, dan sepatu dipadukan. Ukur tinggi dan luas tapak sesuai ruang etalase.',
+  },
+  {
+    question: 'Apakah Link Manekin juga supplier manekin full body untuk beberapa cabang?',
+    answer: 'Ya. Untuk pengadaan grosir manekin full body, sebutkan kode model, finishing, dan jumlah unit per cabang agar penawaran sesuai dengan tiap lokasi.',
+  },
 ];
 
 const faqSchema = JSON.stringify({
@@ -58,7 +68,10 @@ const faqSchema = JSON.stringify({
     <h1>Jual Manekin Full Body untuk Display Toko Fashion</h1>
     <div class="intro-bottom">
       <p>Bandingkan postur untuk busana butik, menswear, dan activewear. Pilih model dari ukuran sampel dan luas ruang display, lalu tanyakan harga sesuai spesifikasi.</p>
-      <a class="button button-dark" href={whatsapp} target="_blank" rel="noopener noreferrer">Cek Harga & Model Full Body</a>
+      <div class="buying-cta-group">
+        <a class="button button-dark" href={whatsapp} target="_blank" rel="noopener noreferrer">Cek Harga & Model Full Body</a>
+        <a class="button button-outline" href="#minta-penawaran">Isi Formulir Penawaran</a>
+      </div>
     </div>
   </section>
 
@@ -80,6 +93,28 @@ const faqSchema = JSON.stringify({
     </div>
     <p>Konfirmasikan opsi finishing, konstruksi base, dan dimensi akhir sebelum memesan. Foto dan detail ukuran tiap model ada di katalog pilihan di bawah.</p>
   </section>
+
+  <ComparisonTable
+    heading="Pilih postur dan finishing untuk etalase"
+    intro="Patung manekin full body menampilkan satu set busana dari bahu sampai sepatu. Mulai dari jenis koleksi sebelum membandingkan ukuran tiap model di bawah."
+    columns={["Pilihan","Cocok untuk","Yang perlu dicek"]}
+    rows={[
+      ["Full body wanita","Gaun dan setelan satu koleksi. Manekin full body butik juga bisa menampilkan padu padan hingga sepatu.","Lebar bahu, lingkar pinggul, dan panjang pakaian."],
+      ["Full body pria","Jas, kemeja, dan streetwear.","Lingkar dada, lebar bahu, dan ukuran tapak."],
+      ["Activewear","Tampilan pakaian olahraga dengan pose dinamis.","Jangkauan pose dan ruang untuk base."],
+      ["Custom finishing","Penyesuaian warna atau tekstur dengan interior toko.","Kecocokan finishing dengan material model."],
+    ]}
+    footnote="Sebelum beli manekin full body, ukur ruang display dan bawa ukuran pakaian sampel saat berkonsultasi."
+  />
+
+  <InlineRfqForm
+    id="minta-penawaran"
+    pageTag="manekin-full-body"
+    heading="Minta penawaran manekin full body"
+    intro="Isi perkiraan jumlah dan tujuan pengiriman. Jika sudah memilih model, cantumkan kode produk dan finishing."
+    defaultCategory="Manekin full body"
+    categories={["Manekin full body","Activewear","Custom finishing","Pengadaan grosir"]}
+  />
 
   <h2 class="section-shell buying-catalog-heading">Pilihan katalog</h2>
   <MannequinCatalog ids={ids} heading={false} />

@@ -1,5 +1,6 @@
 ---
 import SiteImage from '../components/SiteImage.astro';
+import InlineRfqForm from '../components/InlineRfqForm.astro';
 import Layout from '../layouts/Layout.astro';
 import '../styles/display-solutions.css';
 
@@ -346,6 +347,50 @@ const faqSchema = JSON.stringify({
       </div>
     </section>
 
+    <section class="ds-shell display-order-guide" aria-labelledby="display-order-title">
+      <header class="ds-section-intro compact">
+        <h2 id="display-order-title">Pilih perlengkapan sesuai cara toko berjualan.</h2>
+        <p>
+          Link Manekin jual perlengkapan toko baju satuan dan dalam paket. Jika ruangnya sudah terisi,
+          mulai dari bagian yang paling perlu dibenahi, seperti area gantung, etalase, atau rak koleksi baru.
+        </p>
+      </header>
+      <dl class="ds-material-list">
+        <div>
+          <dt>Hanger untuk koleksi harian</dt>
+          <dd>
+            Kami jual hanger kayu untuk atasan dan menyediakan opsi jepit untuk bawahan. Untuk grosir hanger kayu,
+            sebutkan kebutuhan per model. Kalau Anda mencari supplier hanger kayu untuk beberapa cabang,
+            sertakan acuan lebar, warna, dan jenis gantungan baju display toko yang ingin diseragamkan.
+          </dd>
+        </div>
+        <div>
+          <dt>Gawangan dan rak untuk ruang yang tersedia</dt>
+          <dd>
+            Kami jual gawangan baju dan jual rak display baju untuk koleksi gantung maupun lipat. Ukur panjang dinding
+            atau area lantai sebelum memilih gawangan baju toko. Untuk rak display baju toko, cek kedalaman yang
+            dibutuhkan pakaian lipat. Rak gantungan baju butik perlu ruang agar pengunjung mudah menggeser hanger.
+          </dd>
+        </div>
+        <div>
+          <dt>Paket untuk pembukaan atau penataan ulang</dt>
+          <dd>
+            Paket perlengkapan toko baju bisa dibahas dari denah ruang. Jika fokusnya satu etalase,
+            paket display butik bisa dimulai dari manekin dan satu gawangan. Untuk paket display toko fashion
+            yang mencakup seluruh ruang, kelompokkan perlengkapan display butik menurut fungsi tiap area.
+          </dd>
+        </div>
+      </dl>
+    </section>
+    <InlineRfqForm
+      heading="Minta penawaran perlengkapan display"
+      intro="Pilih perlengkapan atau tipe paket. Tambahkan ukuran area dan jenis pakaian agar penawaran bisa disesuaikan dengan kebutuhan toko."
+      defaultCategory="Paket perlengkapan toko baju"
+      categories={['Paket perlengkapan toko baju', 'Hanger kayu', 'Gawangan atau rak display', 'Manekin display']}
+      pageTag="perlengkapan-display-toko-baju"
+      notesPlaceholder="Contoh: butik gamis, area display 3 × 4 m, butuh rak gantung dan hanger kayu"
+    />
+
     <section class="ds-faq ds-shell" aria-labelledby="faq-title">
       <header class="ds-section-intro compact">
         <span class="ds-kicker">07 / BEFORE WE QUOTE</span>
@@ -383,3 +428,25 @@ const faqSchema = JSON.stringify({
     <script type="application/ld+json" set:html={faqSchema} />
   </article>
 </Layout>
+
+<style>
+  .ds-package-row.featured {
+    margin-inline: 0;
+    padding-inline: 0;
+  }
+
+  .display-order-guide {
+    padding-block: clamp(36px, 6vw, 80px) 0;
+  }
+
+  .display-order-guide .ds-material-list > div {
+    grid-template-columns: minmax(10rem, 1fr) minmax(0, 4fr);
+  }
+
+  @media (max-width: 768px) {
+    .display-order-guide .ds-material-list > div {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 4px;
+    }
+  }
+</style>

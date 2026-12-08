@@ -1,6 +1,8 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import MannequinCatalog from '../components/MannequinCatalog.astro';
+import ComparisonTable from '../components/ComparisonTable.astro';
+import InlineRfqForm from '../components/InlineRfqForm.astro';
 import '../styles/buying-landing.css';
 ---
 
@@ -33,4 +35,23 @@ import '../styles/buying-landing.css';
     <a href="/manekin-hijab-gamis/">Manekin Hijab dan Gamis</a>
   </nav>
   <MannequinCatalog heading={false} />
+  <ComparisonTable
+    eyebrow="PANDUAN KATALOG"
+    heading="Cara cek daftar harga manekin"
+    intro="Gunakan katalog manekin ini untuk memilih kode model dan membaca ukuran referensi. Untuk membandingkan harga patung manekin dengan konfigurasi yang sama, cantumkan finishing, jumlah unit, dan kota tujuan saat meminta penawaran."
+    columns={['Kategori', 'Kegunaan', 'Cantumkan saat minta harga']}
+    rows={[
+      ['Display manekin', 'Etalase butik, koleksi pria dan wanita, serta busana olahraga.', 'Kode model, pose, dan ukuran sampel pakaian.'],
+      ['Dressmaker', 'Draping, fitting visual, dan presentasi atelier.', 'Ukuran torso, jenis permukaan, dan pilihan stand.'],
+      ['Hanger dan gawangan', 'Melengkapi display untuk menyusun koleksi di lantai toko.', 'Ukuran ruang, jenis pakaian, dan jumlah masing-masing item.'],
+    ]}
+    footnote="Anda bisa menggabungkan beberapa kode dari katalog patung manekin dan perlengkapan display dalam satu permintaan."
+  />
+  <InlineRfqForm
+    heading="Cek harga manekin pilihan Anda"
+    intro="Tuliskan kode produk yang sudah Anda pilih. Jika masih membandingkan model, sebutkan jenis koleksi dan kebutuhan ruangnya."
+    defaultCategory="Manekin display"
+    categories={['Manekin display', 'Dressmaker', 'Manekin olahraga', 'Hanger dan gawangan', 'Beberapa kategori']}
+    pageTag="katalog"
+  />
 </Layout>

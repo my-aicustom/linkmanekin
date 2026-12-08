@@ -2,6 +2,8 @@
 import SiteImage from '../components/SiteImage.astro';
 import Layout from '../layouts/Layout.astro';
 import MannequinCatalog from '../components/MannequinCatalog.astro';
+import ComparisonTable from '../components/ComparisonTable.astro';
+import InlineRfqForm from '../components/InlineRfqForm.astro';
 ---
 
 <Layout
@@ -71,9 +73,33 @@ import MannequinCatalog from '../components/MannequinCatalog.astro';
 
   <MannequinCatalog category="Dressmaker" ids={['DR-01', 'DR-02']} heading={false} />
 
+  <ComparisonTable
+    eyebrow="PANDUAN ATELIER"
+    heading="Pilih torso sesuai pekerjaan"
+    intro="Kami jual manekin jahit untuk pengembangan busana dan presentasi hasil jahitan. Jika Anda mencari boneka jahit baju untuk draping, periksa bagian torso yang dapat ditusuk jarum dan bandingkan ukuran bentuknya dengan pola."
+    columns={['Pemakaian', 'Pilihan bentuk', 'Yang perlu dicek']}
+    rows={[
+      ['Draping', 'Manekin torso jahit dengan lapisan yang sesuai untuk menyemat kain.', 'Arah masuk jarum, panjang torso, dan stabilitas stand.'],
+      ['Fitting visual', 'Manekin fitting baju yang proporsinya mendekati pola dasar atau sampel kerja.', 'Lingkar dada, pinggang, dan pinggul serta tinggi kerja.'],
+      ['Presentasi atelier', 'Dressmaker mannequin dengan proporsi yang mendukung jatuh busana.', 'Bahan pelapis, tinggi tiang, dan ukuran alas.'],
+    ]}
+  />
+
+  <InlineRfqForm
+    heading="Cek harga manekin jahit"
+    intro="Sebutkan ukuran pola dan pekerjaan yang paling sering dilakukan. Untuk patung manekin jahit, cantumkan apakah Anda memerlukan permukaan yang dapat ditusuk jarum dan tinggi kerja tertentu."
+    defaultCategory="Manekin jahit"
+    categories={['Manekin jahit', 'Torso untuk draping', 'Manekin fitting baju', 'Display atelier']}
+    pageTag="manekin-jahit"
+  />
+
   <section class="section-shell faq-section">
     <p class="eyebrow">BEFORE YOU ORDER</p>
     <h2>Pilih berdasarkan <em>cara Anda bekerja.</em></h2>
+    <details>
+      <summary>Apakah Link Manekin jual dressmaker mannequin untuk presentasi hasil jahitan?</summary>
+      <p>Referensi dressmaker tersedia di katalog ini. Bandingkan ukuran torso dengan busana yang akan dipajang, lalu konfirmasi bahan pelapis dan pilihan stand sebelum memesan.</p>
+    </details>
     <details>
       <summary>Apa beda manekin jahit dengan manekin butik?</summary>
       <p>

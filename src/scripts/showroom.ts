@@ -1,6 +1,7 @@
 import { products } from '../data/products';
 import { buildQuote, whatsappUrl } from '../lib/quote.mjs';
 import { updateImageLoading } from './image-loading';
+import { getAdsAttribution, openWhatsAppLead, pushWhatsAppLeadEvent } from './ads-tracking';
 
 const menuToggle = document.querySelector<HTMLButtonElement>('.menu-toggle');
 const mobileNav = document.querySelector<HTMLElement>('#mobile-nav');
@@ -121,17 +122,20 @@ quoteForm.addEventListener('change', refreshQuote);
 quoteForm.addEventListener('submit', (event) => {
   event.preventDefault();
   try {
+    const quote = readQuote();
+    const { gclid } = getAdsAttribution();
+    const message = buildQuote(quote, products);
     const url = whatsappUrl(
-      buildQuote(readQuote(), products),
+      gclid ? `${message}\n[Ref Iklan: ${gclid.slice(-8)}]` : message,
       quoteDialog.dataset.phone,
     );
-    const link = document.createElement('a');
-    link.href = url;
-    link.target = '_blank';
-    link.rel = 'noopener noreferrer';
-    document.body.append(link);
-    link.click();
-    link.remove();
+    pushWhatsAppLeadEvent({
+      lead_source: 'quote_modal',
+      city: quote.city.trim(),
+      item_count: quote.items.length,
+      link_url: url,
+    });
+    openWhatsAppLead(url);
   } catch (error) {
     quoteError.textContent =
       error instanceof Error ? error.message : 'Periksa kembali isian Anda.';

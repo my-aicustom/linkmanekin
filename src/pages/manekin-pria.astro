@@ -2,6 +2,8 @@
 import SiteImage from '../components/SiteImage.astro';
 import Layout from '../layouts/Layout.astro';
 import MannequinCatalog from '../components/MannequinCatalog.astro';
+import ComparisonTable from '../components/ComparisonTable.astro';
+import InlineRfqForm from '../components/InlineRfqForm.astro';
 ---
 
 <Layout
@@ -70,9 +72,32 @@ import MannequinCatalog from '../components/MannequinCatalog.astro';
 
   <MannequinCatalog category="Casual" ids={['CS-02']} heading={false} />
 
+  <ComparisonTable
+    eyebrow="PANDUAN DISPLAY MENSWEAR"
+    heading="Bentuk untuk tailoring dan streetwear"
+    intro="Kami jual manekin pria untuk etalase menswear dan distro. Untuk display satu set dari jaket sampai sepatu, pertimbangkan manekin pria full body dan ukur ruang untuk pose beserta alasnya."
+    columns={['Koleksi', 'Bentuk yang dicari', 'Yang perlu dicek']}
+    rows={[
+      ['Tailoring dan kemeja', 'Pose tegak untuk memperlihatkan garis bahu dan jatuh lengan.', 'Lebar bahu, lingkar dada, dan panjang lengan sampel.'],
+      ['Manekin distro untuk streetwear', 'Pose santai untuk menampilkan hoodie, denim, dan pakaian berlapis.', 'Ruang untuk pakaian tebal dan lebar pose terhadap jalur pengunjung.'],
+    ]}
+  />
+
+  <InlineRfqForm
+    heading="Cek harga manekin pria"
+    intro="Sertakan ukuran sampel kemeja, jaket, atau hoodie, terutama di bagian bahu dan dada. Data ini membantu kami mencocokkan ukuran manekin laki laki dengan koleksi Anda."
+    defaultCategory="Manekin pria"
+    categories={['Manekin pria', 'Manekin pria full body', 'Manekin distro']}
+    pageTag="manekin-pria"
+  />
+
   <section class="section-shell faq-section">
     <p class="eyebrow">BEFORE YOU ORDER</p>
     <h2>Yang perlu dipastikan <em>sebelum memilih bentuk.</em></h2>
+    <details>
+      <summary>Apakah Link Manekin jual manekin laki laki untuk display jaket tebal?</summary>
+      <p>Kirim ukuran jaket dan sebutkan jika akan dipajang dengan lapisan dalam. Kami bisa membantu memeriksa lebar bahu dan ruang torso model yang Anda pilih.</p>
+    </details>
     <details>
       <summary>Apa ukuran paling penting untuk manekin pria?</summary>
       <p>

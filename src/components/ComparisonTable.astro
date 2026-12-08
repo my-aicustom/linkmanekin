@@ -1,0 +1,38 @@
+---
+import '../styles/ads-rfq.css';
+
+interface Props {
+  id?: string;
+  eyebrow?: string;
+  heading: string;
+  intro?: string;
+  columns: string[];
+  rows: string[][];
+  footnote?: string;
+}
+
+const { id, eyebrow, heading, intro, columns, rows, footnote } = Astro.props;
+---
+
+<section class="section-shell cmp-section" id={id}>
+  <div class="cmp-head">
+    {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+    <h2>{heading}</h2>
+    {intro && <p>{intro}</p>}
+  </div>
+  <table class="cmp-table" role="table" aria-label={heading}>
+    <thead role="rowgroup">
+      <tr role="row">
+        {columns.map(column => <th role="columnheader" scope="col">{column}</th>)}
+      </tr>
+    </thead>
+    <tbody role="rowgroup">
+      {rows.map(row => (
+        <tr role="row">
+          {row.map((cell, colIndex) => <td role="cell" data-label={columns[colIndex]}>{cell}</td>)}
+        </tr>
+      ))}
+    </tbody>
+  </table>
+  {footnote && <p class="cmp-footnote">{footnote}</p>}
+</section>

@@ -1,6 +1,8 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import CustomFinishingSection from '../components/CustomFinishingSection.astro';
+import ComparisonTable from '../components/ComparisonTable.astro';
+import InlineRfqForm from '../components/InlineRfqForm.astro';
 ---
 
 <Layout
@@ -65,6 +67,26 @@ import CustomFinishingSection from '../components/CustomFinishingSection.astro';
       </p>
     </div>
   </section>
+  <ComparisonTable
+    heading="Bandingkan finishing untuk etalase Anda"
+    intro="Jasa custom manekin mencakup pembahasan warna, tekstur, dan detail identitas toko. Pilihan custom finishing manekin mengikuti material model serta jenis pencahayaan di etalase."
+    columns={['Finishing', 'Kesan di ruang', 'Yang perlu dikonfirmasi']}
+    rows={[
+      ['Matte Noir', 'Hitam doff dengan pantulan cahaya lebih lembut.', 'Kontras dengan busana gelap dan sorot lampu.'],
+      ['Gloss White', 'Putih mengilap yang menangkap sorot lampu.', 'Posisi lampu agar pantulan tidak menutupi detail pakaian.'],
+      ['Warm Sand', 'Nada pasir hangat untuk palet netral.', 'Kecocokan warna dengan interior dan koleksi busana.'],
+      ['Raw Linen', 'Tekstur kain untuk dressmaker dan tampilan atelier.', 'Kecocokan lapisan linen dengan model dressmaker.'],
+      ['Custom Color', 'Manekin custom warna sesuai palet toko.', 'Referensi warna, tingkat kilap, dan material model.'],
+      ['Logo Engraving', 'Detail identitas brand pada display.', 'File logo, ukuran, posisi, dan permukaan yang sesuai.'],
+    ]}
+  />
+  <InlineRfqForm
+    heading="Minta penawaran manekin custom"
+    intro="Untuk pesan manekin custom, cantumkan model, referensi warna, jumlah unit, dan target waktu. Jika perlu logo atau base khusus, sebutkan di catatan."
+    defaultCategory="Custom finishing manekin"
+    categories={['Custom finishing manekin', 'Base khusus', 'Logo engraving']}
+    pageTag="kustom-finishing"
+  />
   <section class="section-shell faq-section">
     <h2>
       Material first.
@@ -80,7 +102,7 @@ import CustomFinishingSection from '../components/CustomFinishingSection.astro';
       </p>
     </details>
     <details>
-      <summary>Bagaimana proses permintaan custom?</summary>
+      <summary>Bagaimana cara memesan manekin custom finishing?</summary>
       <p>
         Pilih produk, jumlah unit, dan finishing awal di formulir. Tambahkan
         kebutuhan logo, base, atau warna khusus pada catatan. Studio kemudian
