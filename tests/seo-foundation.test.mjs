@@ -54,7 +54,7 @@ test('homepage connects broad intent to focused money pages', async () => {
   for (const route of ['/manekin-wanita/', '/manekin-pria/', '/manekin-jahit/', '/perlengkapan-display-toko-baju/']) {
     assert.ok(source.includes(route), `homepage missing internal link: ${route}`);
   }
-  assert.match(source, /Jual Manekin Display untuk Retail, Butik & Atelier/);
+  assert.match(source, /Jual Manekin Display untuk Butik & Toko Baju/);
 });
 
 test('money pages are intentionally narrow and use curated catalog selections', async () => {

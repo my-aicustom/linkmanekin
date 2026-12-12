@@ -4,8 +4,8 @@ export const DEFAULT_HOMEPAGE_CONFIG = {
   version: 1 as const,
   updatedAt: "2026-12-07T00:00:00.000Z",
   seo: {
-    title: "Jual Manekin Display untuk Retail, Butik & Atelier",
-    description: "Link Manekin Indonesia menyediakan manekin display untuk butik, retail, sportswear dan atelier, termasuk manekin wanita, pria, sports, dressmaker, hanger, rack, serta custom finishing."
+    title: "Jual Manekin Display untuk Butik & Toko Baju",
+    description: "Jual manekin pria, wanita, sports dan jahit untuk butik dan toko baju, plus hanger, gawangan dan custom finishing. Studio di Kota Tangerang."
   },
   announcement: {
     enabled: false,
@@ -26,8 +26,8 @@ export const DEFAULT_HOMEPAGE_CONFIG = {
   },
   hero: {
     eyebrow: "LINK MANEKIN / PRODUCT COLLECTION",
-    titleLine1: "Manekin untuk",
-    titleEmphasis: "menjual koleksi.",
+    titleLine1: "Jual manekin",
+    titleEmphasis: "untuk butik.",
     intro: "Pilih manekin berdasarkan kategori busana, proporsi, pose, material, dan finishing. Fokus kami: produk yang benar-benar bekerja di lantai retail.",
     primaryCta: {
       label: "Lihat katalog manekin",
